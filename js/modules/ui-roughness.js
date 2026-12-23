@@ -346,6 +346,7 @@ GOST.roughnessUI = (function () {
       return;
     }
     if (GOST.calcUI && GOST.calcUI.closePicker) GOST.calcUI.closePicker();
+    if (GOST.gradesUI && GOST.gradesUI.closePicker) GOST.gradesUI.closePicker();
     if (GOST.app && GOST.app.closeModuleMenu) GOST.app.closeModuleMenu();
 
     seriesOpen = true;

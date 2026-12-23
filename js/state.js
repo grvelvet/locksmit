@@ -13,6 +13,8 @@ GOST.state = {
   legendOpen: false,
   roughParam: "ra", // 'ra' | 'rz'
   roughValue: 1.6,
+  gradeDiam: 40,
+  gradeIt: 7,
   theme: "light"
 };
 
@@ -97,6 +99,12 @@ GOST.ui = (function () {
       if (typeof saved.roughValue === "number" && Number.isFinite(saved.roughValue) && saved.roughValue > 0 && saved.roughValue <= ROUGH_MAX) {
         GOST.state.roughValue = saved.roughValue;
       }
+      if (typeof saved.gradeDiam === "number" && saved.gradeDiam >= DIAM_MIN && saved.gradeDiam <= DIAM_MAX) {
+        GOST.state.gradeDiam = saved.gradeDiam;
+      }
+      if (typeof saved.gradeIt === "number" && Number.isInteger(saved.gradeIt) && saved.gradeIt >= 1 && saved.gradeIt <= 18) {
+        GOST.state.gradeIt = saved.gradeIt;
+      }
     } catch (_) {
       // Игнорируем недоступный или повреждённый localStorage
     }
@@ -111,7 +119,9 @@ GOST.ui = (function () {
         shaft: GOST.state.shaft,
         tableMode: GOST.state.tableMode,
         roughParam: GOST.state.roughParam,
-        roughValue: GOST.state.roughValue
+        roughValue: GOST.state.roughValue,
+        gradeDiam: GOST.state.gradeDiam,
+        gradeIt: GOST.state.gradeIt
       }));
     } catch (_) {
       // Игнорируем ограничения localStorage на file://

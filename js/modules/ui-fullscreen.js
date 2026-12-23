@@ -22,6 +22,9 @@ GOST.fullscreen = (function () {
       const status = banner ? banner.textContent.trim() : "";
       return `Ø${state.diameter} ${state.hole}/${state.shaft}${status ? " · " + status : ""}`;
     }
+    if (kind === "grade") {
+      return `Квалитеты IT1–IT18 · Ø${state.gradeDiam} мм · IT${state.gradeIt}`;
+    }
     const R = GOST.roughness;
     const pair = R.computePair(state.roughParam, state.roughValue);
     if (!pair) return "Шероховатость · ГОСТ 2789-73";
@@ -46,6 +49,13 @@ GOST.fullscreen = (function () {
       if (!ok) return false;
       fsSvg.setAttribute("preserveAspectRatio", "xMidYMid meet");
       fsSvg.innerHTML = prefixSvgIds(fsSvg.innerHTML, "fs-");
+    } else if (kind === "grade") {
+      const ok = GOST.gradesUI && GOST.gradesUI.renderWideChartInto
+        ? GOST.gradesUI.renderWideChartInto(fsSvg)
+        : false;
+      if (!ok) return false;
+      fsSvg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      fsSvg.innerHTML = prefixSvgIds(fsSvg.innerHTML, "fs-");
     } else {
       return false;
     }
@@ -58,6 +68,7 @@ GOST.fullscreen = (function () {
     if (!populate(kind)) return;
     if (GOST.calcUI && GOST.calcUI.closePicker) GOST.calcUI.closePicker();
     if (GOST.roughnessUI && GOST.roughnessUI.closeSeriesPicker) GOST.roughnessUI.closeSeriesPicker();
+    if (GOST.gradesUI && GOST.gradesUI.closePicker) GOST.gradesUI.closePicker();
     if (GOST.app && GOST.app.closeModuleMenu) GOST.app.closeModuleMenu();
 
     activeKind = kind;
@@ -91,6 +102,7 @@ GOST.fullscreen = (function () {
   function bindEvents() {
     bindTrigger("fit-svg-box", "fit");
     bindTrigger("rough-svg-box", "rough");
+    bindTrigger("grades-svg-box", "grade");
 
     const closeBtn = document.getElementById("btn-diagram-fs-close");
     if (closeBtn) closeBtn.addEventListener("click", close);

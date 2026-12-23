@@ -43,6 +43,7 @@ GOST.calcUI = (function () {
       return;
     }
     if (GOST.roughnessUI && GOST.roughnessUI.closeSeriesPicker) GOST.roughnessUI.closeSeriesPicker();
+    if (GOST.gradesUI && GOST.gradesUI.closePicker) GOST.gradesUI.closePicker();
     if (GOST.app && GOST.app.closeModuleMenu) GOST.app.closeModuleMenu();
     activePicker = kind;
     const isHole = kind === "hole";

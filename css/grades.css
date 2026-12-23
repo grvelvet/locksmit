@@ -1,0 +1,344 @@
+/* Tolerance Grades Module (IT1–IT18 · ГОСТ 25346-89) */
+.grades-picker-wrap {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.grades-picker-btn {
+  min-width: 84px;
+}
+
+.grades-cards {
+  grid-template-columns: 1fr 1fr;
+}
+
+.grades-card-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 10px 4px;
+  text-align: center;
+}
+
+.grades-val {
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.grades-proc-val {
+  font-size: clamp(14.5px, 1.35vw, 17px);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.grades-sub {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.grades-note {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.grades-fields-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.grades-fields-row[hidden] {
+  display: none;
+}
+
+.grade-fields-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.grade-field-chip {
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-3);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.grade-field-chip.is-hole {
+  color: var(--hole-color);
+  border-color: var(--hole-color);
+  background: var(--hole-bg);
+}
+
+.grade-field-chip.is-shaft {
+  color: var(--shaft-color);
+  border-color: var(--shaft-color);
+  background: var(--shaft-bg);
+}
+
+.grade-field-chip:hover {
+  filter: brightness(0.95);
+}
+
+.grades-chart-card {
+  border-top: 3px solid var(--border-strong);
+}
+
+.grades-chart-card .card-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: var(--text);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.grades-title-pill {
+  display: none;
+}
+
+.grades-svg-box {
+  position: relative;
+  background: var(--surface-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+#grades-svg {
+  display: block;
+  width: 100%;
+  max-width: 980px;
+  aspect-ratio: 640 / 196;
+  height: auto;
+  max-height: 236px;
+  margin: 0 auto;
+}
+
+#grades-svg .grade-bar {
+  cursor: pointer;
+}
+
+#grades-svg .grade-bar:focus-visible {
+  outline: none;
+}
+
+/* Comparative IT1–IT18 Table */
+.grades-table-card {
+  margin-bottom: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.grades-table-wrap {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.grades-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.grades-table thead th {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+.grades-table tbody tr {
+  border-bottom: 1px solid var(--border-soft);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.grades-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.grades-table tbody tr:hover {
+  background: var(--surface-3);
+}
+
+.grades-table tbody tr.is-active {
+  background: var(--primary-soft);
+}
+
+.grades-table tbody tr.is-active .g-col-it,
+.grades-table tbody tr.is-active .g-col-um {
+  color: var(--primary);
+}
+
+.grades-table tbody td {
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+.g-col-it {
+  font-weight: 800;
+  color: var(--text);
+}
+
+.g-pref-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+  line-height: 1.2;
+}
+
+.grades-table tbody tr.is-active .g-pref-tag {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.g-col-um {
+  font-weight: 700;
+  color: var(--text);
+  text-align: right;
+}
+
+.grades-table thead th.g-col-um,
+.grades-table thead th.g-col-mm,
+.grades-table thead th.g-col-ki {
+  text-align: right;
+}
+
+.g-col-mm,
+.g-col-ki,
+.g-col-ra {
+  text-align: right;
+  color: var(--text-muted);
+}
+
+.g-col-proc {
+  color: var(--text-muted);
+  white-space: normal;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  #band-grades .grades-cmd {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+  }
+  #band-grades .grades-stepper {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 40px;
+  }
+  #band-grades .grades-picker-wrap {
+    flex: 0 0 auto;
+    height: 40px;
+  }
+  #band-grades .grades-picker-btn {
+    min-width: 72px;
+    padding: 0 8px 0 10px;
+    font-size: 16px;
+  }
+  #band-grades .grades-cmd .interval-badge,
+  #band-grades .grades-cmd #grades-group-pill {
+    display: none;
+  }
+  .grades-cards {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .grades-cards .zone-header {
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+  }
+  .grades-val {
+    font-size: 22px;
+  }
+  .grades-chart-card {
+    padding: 8px 8px 9px;
+  }
+  .grades-chart-card .card-title {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    font-size: 12px;
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+  }
+  .grades-title-pill {
+    display: inline-flex;
+    height: 22px;
+    padding: 0 8px;
+    font-size: 9.5px;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+  .grades-svg-box {
+    padding: 4px 2px;
+  }
+  .grades-table thead th,
+  .grades-table tbody td {
+    padding: 5px 7px;
+    font-size: 11.5px;
+  }
+  .g-col-ki {
+    display: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .grades-picker-wrap {
+    height: 34px;
+  }
+  .grades-cards {
+    margin-bottom: 6px;
+  }
+  .grades-card-main {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 2px 4px;
+  }
+  .grades-val {
+    font-size: 18px;
+  }
+  .grades-chart-card .card-title {
+    display: none;
+  }
+  #grades-svg {
+    max-height: 156px;
+  }
+}

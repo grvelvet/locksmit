@@ -9,6 +9,7 @@ GOST.app = (function () {
   const calcUI = GOST.calcUI;
   const tableUI = GOST.tableUI;
   const roughUI = GOST.roughnessUI;
+  const gradesUI = GOST.gradesUI;
 
   const MODULES = {};
   let moduleMenuOpen = false;
@@ -173,6 +174,27 @@ GOST.app = (function () {
         return true;
       }
     });
+
+    registerModule({
+      id: "grades",
+      label: "Квалитеты",
+      badge: "ГОСТ 25346-89",
+      title: "ГОСТ 25346-89 — Квалитеты (IT1–IT18)",
+      hasTable: false,
+      onActivate: () => {
+        gradesUI.syncInputFromState();
+        gradesUI.updateGrades();
+      },
+      onUpdate: () => gradesUI.updateGrades(),
+      onTheme: () => gradesUI.updateGrades(),
+      onResize: () => gradesUI.repositionPicker(),
+      closeOverlays: () => gradesUI.closePicker(),
+      handleEscape: () => {
+        if (!gradesUI.isPickerOpen()) return false;
+        gradesUI.closePicker();
+        return true;
+      }
+    });
   }
 
   function initHeaderActions() {
@@ -263,6 +285,8 @@ GOST.app = (function () {
     );
     roughUI.bindEvents(() => saveState());
     roughUI.syncInputFromState();
+    gradesUI.bindEvents(() => saveState());
+    gradesUI.syncInputFromState();
 
     updateAll();
     setModule(GOST.state.module, true);

@@ -274,6 +274,19 @@ button.btn.btn-sm.btn-close-icon,
   border-color: var(--interference);
 }
 
+[data-theme="dark"] button.btn.btn-sm.btn-close-icon,
+[data-theme="dark"] .btn-close-icon {
+  background: rgba(239, 111, 108, 0.14);
+  color: #ff8e8b;
+  border-color: rgba(239, 111, 108, 0.45);
+}
+
+[data-theme="dark"] .btn-close-icon:hover {
+  background: #dc4c49;
+  color: #ffffff;
+  border-color: #dc4c49;
+}
+
 .btn-label {
   display: none;
 }

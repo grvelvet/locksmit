@@ -2,7 +2,7 @@
  * Service Worker для офлайн-работы мультисправочника ГОСТ.
  * Использует относительные пути для совместимости с GitHub Pages (/locksmit/) и localhost (/).
  */
-const CACHE_NAME = "gost-handbook-v1";
+const CACHE_NAME = "gost-handbook-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -16,6 +16,7 @@ const CORE_ASSETS = [
   "./css/table.css",
   "./css/legend.css",
   "./css/roughness.css",
+  "./css/grades.css",
   "./css/responsive.css",
   "./js/data.js",
   "./js/calc.js",
@@ -25,6 +26,8 @@ const CORE_ASSETS = [
   "./js/ui-table.js",
   "./js/modules/roughness.js",
   "./js/modules/ui-roughness.js",
+  "./js/modules/grades.js",
+  "./js/modules/ui-grades.js",
   "./js/modules/ui-fullscreen.js",
   "./js/app.js"
 ];
