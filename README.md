@@ -12,3 +12,10 @@
   ```bash
   python build.py
   ```
+- Собрать статику для GitHub Pages в папку `dist/`:
+  ```bash
+  python build.py --pages
+  ```
+
+## GitHub Pages
+В репозитории настроен workflow `.github/workflows/pages.yml` (автосборка и публикация из `dist/` при пуше в `main`). Также поддерживается публикация напрямую из ветки `main` / `(root)` (добавлен `.nojekyll`).
