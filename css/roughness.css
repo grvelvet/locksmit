@@ -1,0 +1,529 @@
+/* Multi-Handbook Module Visibility & Roughness Module (ГОСТ 2789-73) */
+body[data-module="fits"] #band-roughness,
+body[data-module="fits"] .legend-roughness {
+  display: none;
+}
+
+body[data-module="roughness"] #band-calc,
+body[data-module="roughness"] #band-fit,
+body[data-module="roughness"] #band-table,
+body[data-module="roughness"] #btn-table-toggle,
+body[data-module="roughness"] .legend-fits {
+  display: none;
+}
+
+body.view-legend #band-roughness {
+  display: none;
+}
+
+/* Header Module Switcher Button */
+.module-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  min-height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-3);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.module-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.module-btn[aria-expanded="true"] {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.module-btn .picker-chevron {
+  width: 14px;
+  height: 14px;
+}
+
+.module-btn[aria-expanded="true"] .picker-chevron {
+  transform: rotate(180deg);
+}
+
+/* Module Switcher Popover */
+.module-popover {
+  position: fixed;
+  left: var(--pop-left, 12px);
+  top: var(--pop-top, 60px);
+  z-index: 95;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--popover-shadow);
+  width: min(300px, calc(100vw - 24px));
+  overflow: hidden;
+}
+
+.module-popover[hidden] {
+  display: none;
+}
+
+.module-list {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.module-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-3);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.module-option:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.module-option.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.module-opt-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.module-option.active .module-opt-title {
+  color: var(--primary);
+}
+
+.module-opt-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Roughness Module Layout */
+.rough-seg {
+  height: 44px;
+  align-items: center;
+  padding: 3px;
+}
+
+.rough-seg button {
+  height: 36px;
+  padding: 0 14px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rough-stepper {
+  border-color: var(--border-strong);
+}
+
+.rough-stepper .diam-input-wrap label {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--hole-color);
+}
+
+.rough-stepper .diam-input-wrap input {
+  width: 5.5ch;
+}
+
+.rough-picker-btn {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  min-width: 96px;
+}
+
+.rough-cards .rough-card {
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.rough-card.hole.is-active {
+  background: var(--hole-bg);
+  border-color: var(--hole-color);
+}
+
+.rough-card.shaft.is-active {
+  background: var(--shaft-bg);
+  border-color: var(--shaft-color);
+}
+
+.rough-card-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 10px 4px;
+  text-align: center;
+}
+
+.rough-val {
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.rough-mm {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.rough-note {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.rough-diagram-card {
+  margin-bottom: 0;
+  border-top: 3px solid var(--border-strong);
+}
+
+.rough-diagram-card .card-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: var(--text);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.rough-svg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rough-svg-box {
+  position: relative;
+  background: var(--surface-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+#rough-svg {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 560 / 192;
+  height: auto;
+  max-height: 248px;
+  margin: 0 auto;
+}
+
+.rough-scale-box {
+  background: var(--surface-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px 6px;
+}
+
+#rough-scale-svg {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 560 / 54;
+  height: auto;
+  max-height: 68px;
+  margin: 0 auto;
+}
+
+#rough-scale-svg .scale-tick {
+  cursor: pointer;
+}
+
+#rough-scale-svg .scale-tick:hover text {
+  fill: var(--text);
+}
+
+#rough-scale-svg .scale-tick:focus-visible {
+  outline: none;
+}
+
+.rough-title-pill {
+  display: none;
+}
+
+/* Keep Ra/Rz side-by-side even at 641–780px (override .grid-2 collapse) */
+#band-roughness .rough-cards {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Tablet / Narrow Desktop (641–860px): prevent orphan ПРЕДП. RA wrap */
+@media (min-width: 641px) and (max-width: 860px) {
+  #band-roughness .rough-cmd {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  #band-roughness .rough-cmd .interval-badge {
+    display: none;
+  }
+  #band-roughness .rough-cmd #rough-pref-badge {
+    margin-left: auto;
+    padding: 0 12px;
+  }
+  #band-roughness .rough-stepper .diam-input-wrap label {
+    display: none;
+  }
+  #band-roughness .rough-stepper .diam-input-wrap input {
+    width: 4.5ch;
+  }
+  #band-roughness .rough-picker-btn {
+    min-width: 82px;
+    padding: 0 8px 0 10px;
+  }
+}
+
+/* Responsive adjustments */
+@media (min-width: 960px) and (max-height: 760px) {
+  #rough-svg {
+    max-height: 222px;
+  }
+  #rough-scale-svg {
+    max-height: 58px;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-badge {
+    display: none;
+  }
+  .module-btn {
+    padding: 4px 9px;
+    font-size: 13px;
+    min-height: 32px;
+  }
+  .module-popover {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 12px 12px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+  }
+  .module-list {
+    padding: 10px 12px calc(14px + env(safe-area-inset-bottom));
+  }
+  #band-roughness .rough-cmd {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 8px;
+  }
+  #band-roughness .rough-seg {
+    flex: 0 0 auto;
+    width: auto;
+    height: 40px;
+    display: inline-flex;
+    padding: 2px;
+  }
+  #band-roughness .rough-seg button {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  #band-roughness .rough-stepper {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    height: 40px;
+    grid-column: auto;
+  }
+  #band-roughness .rough-stepper .diam-input-wrap {
+    padding: 0 6px;
+  }
+  #band-roughness .rough-stepper .diam-input-wrap label {
+    display: none;
+  }
+  #band-roughness .rough-stepper .diam-input-wrap input {
+    width: 4.5ch;
+    font-size: 19px;
+  }
+  #band-roughness .rough-stepper .step-btn {
+    width: 34px;
+  }
+  #band-roughness .rough-picker-wrap {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 40px;
+    grid-column: auto;
+    border-width: 1.5px;
+    border-color: var(--border-strong);
+  }
+  #band-roughness .rough-picker-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    justify-content: center;
+  }
+  #band-roughness .rough-picker-text {
+    display: none;
+  }
+  #band-roughness .rough-cmd .interval-badge,
+  #band-roughness .rough-cmd #rough-pref-badge {
+    display: none;
+  }
+  .rough-diagram-title {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 8px;
+    text-align: left;
+  }
+  .rough-title-ext {
+    display: none;
+  }
+  .rough-title-pill {
+    display: inline-flex;
+    height: 22px;
+    padding: 0 7px;
+    font-size: 9.5px;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+  .rough-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .rough-cards .zone-header {
+    padding-bottom: 4px;
+    margin-bottom: 4px;
+    justify-content: center;
+  }
+  .rough-cards .zone-title {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .rough-card-main {
+    padding: 2px 4px 2px;
+    gap: 2px;
+  }
+  .rough-val {
+    font-size: 19px;
+  }
+  .rough-mm {
+    font-size: 11px;
+  }
+  .rough-note {
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  .rough-diagram-card {
+    padding: 8px 8px 9px;
+  }
+  .rough-diagram-card .card-title {
+    font-size: 12px;
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+  }
+  .rough-svg-stack {
+    gap: 7px;
+  }
+  .rough-svg-box {
+    padding: 6px 4px;
+  }
+  #rough-svg {
+    aspect-ratio: 360 / 222;
+    max-height: 236px;
+  }
+  .rough-scale-box {
+    display: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  body[data-module="roughness"]:not(.view-legend) main {
+    display: block;
+    max-width: 100%;
+  }
+  .rough-seg {
+    height: 34px;
+    width: auto;
+    display: inline-flex;
+  }
+  .rough-seg button {
+    height: 26px;
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+  .rough-picker-wrap {
+    height: 34px;
+  }
+  .rough-diagram-card .card-title {
+    display: none;
+  }
+  .rough-diagram-card {
+    padding: 6px 8px;
+  }
+  .rough-cards {
+    margin-bottom: 6px;
+  }
+  .rough-card-main {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 2px 4px;
+  }
+  .rough-val {
+    font-size: 18px;
+  }
+  .rough-svg-stack {
+    gap: 4px;
+  }
+  #rough-svg {
+    aspect-ratio: 560 / 192;
+    max-height: 132px;
+  }
+  #rough-scale-svg {
+    max-height: 38px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 360px) {
+  #rough-svg {
+    max-height: 112px;
+  }
+}
