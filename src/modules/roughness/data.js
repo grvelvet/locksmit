@@ -1,11 +1,6 @@
-/**
- * Данные и расчёты шероховатости поверхности по ГОСТ 2789-73 (параметры Ra и Rz).
- * Соответствие Ra ↔ Rz ориентировочное (зависит от формы профиля, типовое отношение Rz ≈ 3.2–5·Ra).
- */
-window.GOST = window.GOST || {};
+import { LIMITS } from "../../core/constants.js";
+const { ROUGH_MAX, RA_PREF_MAX } = LIMITS;
 
-GOST.roughness = (function () {
-  const { ROUGH_MAX, RA_PREF_MAX } = GOST.LIMITS;
   const RA_SERIES = [0.025, 0.05, 0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 6.3, 12.5, 25, 50, 100];
   const RZ_SERIES = [0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 6.3, 12.5, 25, 50, 100, 200, 400];
 
@@ -195,15 +190,7 @@ GOST.roughness = (function () {
     };
   }
 
-  return {
-    RA_SERIES,
-    RZ_SERIES,
-    parseRoughValue,
-    nearestIndex,
-    stepRoughValue,
-    computePair,
-    fmtRoughUm,
-    fmtRoughMm,
-    buildNormalizedProfile
-  };
-})();
+export {
+  RA_SERIES, RZ_SERIES, parseRoughValue, nearestIndex, stepRoughValue,
+  computePair, fmtRoughUm, fmtRoughMm, buildNormalizedProfile
+};

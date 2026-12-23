@@ -1,24 +1,5 @@
-/**
- * Официальная база данных предельных отклонений по ГОСТ 25347-82 (ISO 286).
- * Все числовые значения указаны в микрометрах (мкм).
- * 25 интервалов номинальных диаметров от 1 до 500 мм.
- */
-window.GOST = window.GOST || {};
-
-GOST.LIMITS = {
-  DIAM_MIN: 1,
-  DIAM_MAX: 500,
-  ROUGH_MAX: 1600,
-  RA_PREF_MAX: 12.5,
-  RZ_PREF_MAX: 50
-};
-
-GOST.BREAKPOINTS = {
-  MOBILE_MAX_W: 640,
-  LANDSCAPE_MAX_H: 540
-};
-
-GOST.data = {
+/** Официальная база данных предельных отклонений по ГОСТ 25347-82 (ISO 286). */
+const data = {
   INTERVALS: [
     { label: "От 1 до 3",      min: 1,   max: 3,   inclusiveMin: true,  sample: 2 },
     { label: "Св. 3 до 6",     min: 3,   max: 6,   inclusiveMin: false, sample: 5 },
@@ -107,3 +88,8 @@ GOST.data = {
     "d8", "d9", "d10", "d11", "c9", "c11", "b11", "a11"
   ]
 };
+
+export const {
+  INTERVALS, IT, SHAFT_FUND, DELTA_6, DELTA_7,
+  COMMON_HOLES, ALL_HOLES, COMMON_SHAFTS, ALL_SHAFTS
+} = data;

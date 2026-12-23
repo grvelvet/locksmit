@@ -1,14 +1,13 @@
-/**
- * Рендер и обработчики калькулятора (диаметр, отверстие, вал, посадка).
- */
-window.GOST = window.GOST || {};
+import { INTERVALS, COMMON_HOLES, ALL_HOLES, COMMON_SHAFTS, ALL_SHAFTS } from "./data.js";
+import { LIMITS } from "../../core/constants.js";
+import { parseDiameter, getIntervalIndex, getDeviations, calculateFit, fmtUm, fmtAbsUm, fmtDevMm, fmtSizeMm } from "./calc.js";
+import { renderFitSVG, clearFitSVG } from "./svg.js";
+import { state } from "../../core/state.js";
+import { positionPopover } from "../../core/popover.js";
+const { DIAM_MIN, DIAM_MAX } = LIMITS;
+let onBeforeOpenPicker = null;
+export function setOnBeforeOpenFitsPicker(fn) { onBeforeOpenPicker = fn; }
 
-GOST.calcUI = (function () {
-  const { INTERVALS, COMMON_HOLES, ALL_HOLES, COMMON_SHAFTS, ALL_SHAFTS } = GOST.data;
-  const { DIAM_MIN, DIAM_MAX } = GOST.LIMITS;
-  const { parseDiameter, getIntervalIndex, getDeviations, calculateFit, fmtUm, fmtAbsUm, fmtDevMm, fmtSizeMm } = GOST.calc;
-  const { renderFitSVG, clearFitSVG } = GOST.svg;
-  const { positionPopover } = GOST.ui;
 
   let activePicker = null; // 'hole' | 'shaft' | null
   let lastOnAllChange = null;
@@ -42,15 +41,13 @@ GOST.calcUI = (function () {
       closePicker();
       return;
     }
-    if (GOST.roughnessUI && GOST.roughnessUI.closeSeriesPicker) GOST.roughnessUI.closeSeriesPicker();
-    if (GOST.gradesUI && GOST.gradesUI.closePicker) GOST.gradesUI.closePicker();
-    if (GOST.app && GOST.app.closeModuleMenu) GOST.app.closeModuleMenu();
+    if (onBeforeOpenPicker) onBeforeOpenPicker();
     activePicker = kind;
     const isHole = kind === "hole";
     const allFields = isHole ? ALL_HOLES : ALL_SHAFTS;
     const commonFields = isHole ? COMMON_HOLES : COMMON_SHAFTS;
     const otherFields = allFields.filter(f => !commonFields.includes(f));
-    const currentVal = isHole ? GOST.state.hole : GOST.state.shaft;
+    const currentVal = isHole ? state.hole : state.shaft;
 
     const pop = document.getElementById("field-popover");
     pop.classList.toggle("is-hole", isHole);
@@ -78,8 +75,8 @@ GOST.calcUI = (function () {
   }
 
   function renderFieldControls() {
-    document.getElementById("hole-picker-val").textContent = GOST.state.hole;
-    document.getElementById("shaft-picker-val").textContent = GOST.state.shaft;
+    document.getElementById("hole-picker-val").textContent = state.hole;
+    document.getElementById("shaft-picker-val").textContent = state.shaft;
   }
 
   function clearZone(prefix, message) {
@@ -208,7 +205,6 @@ GOST.calcUI = (function () {
   }
 
   function updateCalculator() {
-    const state = GOST.state;
     const d = state.diameter;
     const idx = getIntervalIndex(d);
     const badge = document.getElementById("interval-badge");
@@ -261,9 +257,9 @@ GOST.calcUI = (function () {
   }
 
   function stepDiameter(delta, onAllChange) {
-    const cur = isNaN(GOST.state.diameter) ? 40 : GOST.state.diameter;
+    const cur = isNaN(state.diameter) ? 40 : state.diameter;
     const next = Math.min(DIAM_MAX, Math.max(DIAM_MIN, Math.round(cur + delta)));
-    GOST.state.diameter = next;
+    state.diameter = next;
     document.getElementById("input-diam").value = next;
     onAllChange(true);
   }
@@ -271,7 +267,7 @@ GOST.calcUI = (function () {
   function bindEvents(onAllChange) {
     const inputDiam = document.getElementById("input-diam");
     inputDiam.addEventListener("input", (e) => {
-      GOST.state.diameter = parseDiameter(e.target.value);
+      state.diameter = parseDiameter(e.target.value);
       onAllChange(true);
     });
 
@@ -296,8 +292,8 @@ GOST.calcUI = (function () {
     document.getElementById("popover-body").addEventListener("click", (e) => {
       const btn = e.target.closest(".popover-opt[data-field]");
       if (!btn || !activePicker) return;
-      if (activePicker === "hole") GOST.state.hole = btn.dataset.field;
-      else GOST.state.shaft = btn.dataset.field;
+      if (activePicker === "hole") state.hole = btn.dataset.field;
+      else state.shaft = btn.dataset.field;
       closePicker();
       if (lastOnAllChange) lastOnAllChange(false);
     });
@@ -335,12 +331,5 @@ GOST.calcUI = (function () {
     });
   }
 
-  return {
-    renderFieldControls,
-    updateCalculator,
-    closePicker,
-    repositionPicker,
-    isPickerOpen: () => activePicker !== null,
-    bindEvents
-  };
-})();
+export function isPickerOpen() { return activePicker !== null; }
+export { renderFieldControls, updateCalculator, closePicker, repositionPicker, bindEvents };

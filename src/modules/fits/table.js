@@ -1,12 +1,9 @@
-/**
- * Полноэкранная таблица ГОСТ 25347-82 (открывается по кнопке «Таблица» в шапке).
- * Клик по ячейке сразу подставляет размер и поле в калькулятор и возвращает назад.
- */
-window.GOST = window.GOST || {};
+import { INTERVALS, COMMON_HOLES, ALL_HOLES, COMMON_SHAFTS, ALL_SHAFTS } from "./data.js";
+import { isHoleField, getIntervalIndex, getDeviations, fmtUm } from "./calc.js";
+import { state } from "../../core/state.js";
+let onBeforeOpenTable = null;
+export function setOnBeforeOpenTable(fn) { onBeforeOpenTable = fn; }
 
-GOST.tableUI = (function () {
-  const { INTERVALS, COMMON_HOLES, ALL_HOLES, COMMON_SHAFTS, ALL_SHAFTS } = GOST.data;
-  const { isHoleField, getIntervalIndex, getDeviations, fmtUm } = GOST.calc;
 
   const TABLE_MODES = {
     "common-holes":  { fields: COMMON_HOLES,  title: "Ходовые отверстия" },
@@ -16,7 +13,7 @@ GOST.tableUI = (function () {
   };
 
   function parseTableMode() {
-    const [scope, part] = GOST.state.tableMode.split("-");
+    const [scope, part] = state.tableMode.split("-");
     return { scope, part };
   }
 
@@ -31,12 +28,12 @@ GOST.tableUI = (function () {
   }
 
   function getActiveConfig() {
-    return TABLE_MODES[GOST.state.tableMode] || TABLE_MODES["common-holes"];
+    return TABLE_MODES[state.tableMode] || TABLE_MODES["common-holes"];
   }
 
   function scrollActiveRowIntoView() {
-    if (!GOST.state.tableOpen) return;
-    const idx = getIntervalIndex(GOST.state.diameter);
+    if (!state.tableOpen) return;
+    const idx = getIntervalIndex(state.diameter);
     if (idx === -1) return;
     const wrap = document.getElementById("table-wrap");
     const row = wrap && wrap.querySelector(`tr[data-row-idx="${idx}"]`);
@@ -49,7 +46,6 @@ GOST.tableUI = (function () {
   }
 
   function renderReferenceTable() {
-    const state = GOST.state;
     const table = document.getElementById("gost-table");
     const { fields } = getActiveConfig();
     const { part } = parseTableMode();
@@ -105,17 +101,15 @@ GOST.tableUI = (function () {
     if (open && GOST.calcUI && GOST.calcUI.closePicker) {
       GOST.calcUI.closePicker();
     }
-    if (open && GOST.state.legendOpen && GOST.app && GOST.app.setLegendOpen) {
-      GOST.app.setLegendOpen(false);
-    }
-    GOST.state.tableOpen = Boolean(open);
-    document.body.classList.toggle("view-table", GOST.state.tableOpen);
+    if (open && onBeforeOpenTable) onBeforeOpenTable();
+    state.tableOpen = Boolean(open);
+    document.body.classList.toggle("view-table", state.tableOpen);
     const toggleBtn = document.getElementById("btn-table-toggle");
     if (toggleBtn) {
-      toggleBtn.classList.toggle("btn-active", GOST.state.tableOpen);
-      toggleBtn.setAttribute("aria-pressed", String(GOST.state.tableOpen));
+      toggleBtn.classList.toggle("btn-active", state.tableOpen);
+      toggleBtn.setAttribute("aria-pressed", String(state.tableOpen));
     }
-    if (GOST.state.tableOpen) {
+    if (state.tableOpen) {
       renderReferenceTable();
       requestAnimationFrame(scrollActiveRowIntoView);
     }
@@ -123,7 +117,7 @@ GOST.tableUI = (function () {
 
   function bindEvents(onPickCell, onModeChange) {
     document.getElementById("btn-table-toggle").addEventListener("click", () => {
-      setTableOpen(!GOST.state.tableOpen);
+      setTableOpen(!state.tableOpen);
     });
 
     document.getElementById("btn-table-close").addEventListener("click", () => {
@@ -134,7 +128,7 @@ GOST.tableUI = (function () {
       const btn = e.target.closest("button");
       if (!btn || !btn.dataset.part) return;
       const { scope } = parseTableMode();
-      GOST.state.tableMode = `${scope}-${btn.dataset.part}`;
+      state.tableMode = `${scope}-${btn.dataset.part}`;
       onModeChange();
       renderReferenceTable();
       scrollActiveRowIntoView();
@@ -144,7 +138,7 @@ GOST.tableUI = (function () {
       const btn = e.target.closest("button");
       if (!btn || !btn.dataset.tscope) return;
       const { part } = parseTableMode();
-      GOST.state.tableMode = `${btn.dataset.tscope}-${part}`;
+      state.tableMode = `${btn.dataset.tscope}-${part}`;
       onModeChange();
       renderReferenceTable();
     });
@@ -155,12 +149,12 @@ GOST.tableUI = (function () {
       const field = td.dataset.field;
       const idx = parseInt(td.dataset.idx, 10);
 
-      if (isHoleField(field)) GOST.state.hole = field;
-      else GOST.state.shaft = field;
+      if (isHoleField(field)) state.hole = field;
+      else state.shaft = field;
 
-      if (getIntervalIndex(GOST.state.diameter) !== idx) {
-        GOST.state.diameter = INTERVALS[idx].sample;
-        document.getElementById("input-diam").value = GOST.state.diameter;
+      if (getIntervalIndex(state.diameter) !== idx) {
+        state.diameter = INTERVALS[idx].sample;
+        document.getElementById("input-diam").value = state.diameter;
       }
 
       setTableOpen(false);
@@ -168,9 +162,4 @@ GOST.tableUI = (function () {
     });
   }
 
-  return {
-    renderReferenceTable,
-    setTableOpen,
-    bindEvents
-  };
-})();
+export { renderReferenceTable, setTableOpen, bindEvents };

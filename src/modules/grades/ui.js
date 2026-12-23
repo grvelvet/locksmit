@@ -1,14 +1,17 @@
-/**
- * UI модуля «Квалитеты (IT1–IT18 · ГОСТ 25346-89)».
- */
-window.GOST = window.GOST || {};
+import * as G from "./data.js";
+import { LIMITS } from "../../core/constants.js";
+import { parseDiameter, isHoleField } from "../fits/calc.js";
+import { COMMON_HOLES, COMMON_SHAFTS, ALL_HOLES, ALL_SHAFTS } from "../fits/data.js";
+import { state } from "../../core/state.js";
+import { positionPopover } from "../../core/popover.js";
+const { DIAM_MIN, DIAM_MAX } = LIMITS;
+let onBeforeOpenPicker = null;
+let onJumpToModule = null;
+export function setGradesCallbacks({ beforeOpenPicker, jumpToModule }) {
+  onBeforeOpenPicker = beforeOpenPicker || null;
+  onJumpToModule = jumpToModule || null;
+}
 
-GOST.gradesUI = (function () {
-  const G = GOST.grades;
-  const { DIAM_MIN, DIAM_MAX } = GOST.LIMITS;
-  const { parseDiameter, isHoleField } = GOST.calc;
-  const { COMMON_HOLES, COMMON_SHAFTS, ALL_HOLES, ALL_SHAFTS } = GOST.data;
-  const { positionPopover } = GOST.ui;
 
   function getFieldsForGrade(grade) {
     const suffix = String(grade);
@@ -116,7 +119,7 @@ GOST.gradesUI = (function () {
     const actItem = row.items.find((it) => it.grade === selectedGrade) || row.items[6];
     svg.innerHTML = `
       <text x="${PAD_L - 7}" y="13" text-anchor="end" fill="var(--text-muted)" font-size="8.8" font-family="var(--font-sans)" font-weight="700">мкм</text>
-      <text x="${PAD_L + 6}" y="13" text-anchor="start" fill="var(--text-muted)" font-size="9" font-family="var(--font-sans)" font-weight="700">Лог. шкала IT1–IT18 · Ø${GOST.state.gradeDiam} мм</text>
+      <text x="${PAD_L + 6}" y="13" text-anchor="start" fill="var(--text-muted)" font-size="9" font-family="var(--font-sans)" font-weight="700">Лог. шкала IT1–IT18 · Ø${state.gradeDiam} мм</text>
       <text x="${VW - PAD_R}" y="13" text-anchor="end" fill="var(--primary)" font-size="9.5" font-family="var(--font-mono)" font-weight="800">IT${actItem.grade} = ${G.fmtGradeUm(actItem.um)} мкм</text>
       <line x1="${PAD_L}" y1="${TOP_Y}" x2="${PAD_L}" y2="${BOT_Y}" stroke="var(--border-strong)" stroke-width="1" />
       <line x1="${PAD_L}" y1="${BOT_Y}" x2="${VW - PAD_R}" y2="${BOT_Y}" stroke="var(--border-strong)" stroke-width="1" />
@@ -181,7 +184,6 @@ GOST.gradesUI = (function () {
   }
 
   function updateGrades() {
-    const state = GOST.state;
     const grade = G.ALL_GRADES.includes(state.gradeIt) ? state.gradeIt : 7;
     const pickerVal = document.getElementById("grades-picker-val");
     if (pickerVal) pickerVal.textContent = `IT${grade}`;
@@ -244,12 +246,10 @@ GOST.gradesUI = (function () {
       closePicker();
       return;
     }
-    if (GOST.calcUI && GOST.calcUI.closePicker) GOST.calcUI.closePicker();
-    if (GOST.roughnessUI && GOST.roughnessUI.closeSeriesPicker) GOST.roughnessUI.closeSeriesPicker();
-    if (GOST.app && GOST.app.closeModuleMenu) GOST.app.closeModuleMenu();
+    if (onBeforeOpenPicker) onBeforeOpenPicker();
 
     pickerOpen = true;
-    const cur = GOST.state.gradeIt;
+    const cur = state.gradeIt;
     const pop = document.getElementById("grades-popover");
     const other = G.ALL_GRADES.filter((g) => !G.PREFERRED_GRADES.includes(g));
     const renderGrid = (list) => `<div class="popover-grid">${list.map((g) =>
@@ -275,15 +275,15 @@ GOST.gradesUI = (function () {
 
   function setGrade(grade) {
     if (!G.ALL_GRADES.includes(grade)) return;
-    GOST.state.gradeIt = grade;
+    state.gradeIt = grade;
     updateGrades();
     if (lastOnSave) lastOnSave();
   }
 
   function stepDiameter(delta) {
-    const cur = Number.isFinite(GOST.state.gradeDiam) ? GOST.state.gradeDiam : 40;
+    const cur = Number.isFinite(state.gradeDiam) ? state.gradeDiam : 40;
     const next = Math.min(DIAM_MAX, Math.max(DIAM_MIN, Math.round(cur + delta)));
-    GOST.state.gradeDiam = next;
+    state.gradeDiam = next;
     document.getElementById("input-grades-diam").value = next;
     updateGrades();
     if (lastOnSave) lastOnSave();
@@ -291,13 +291,13 @@ GOST.gradesUI = (function () {
 
   function syncInputFromState() {
     const input = document.getElementById("input-grades-diam");
-    if (input) input.value = GOST.state.gradeDiam;
+    if (input) input.value = state.gradeDiam;
   }
 
   function renderWideChartInto(svgEl) {
-    const row = G.getGradeRow(GOST.state.gradeDiam);
+    const row = G.getGradeRow(state.gradeDiam);
     if (!row || !svgEl) return false;
-    renderChartSVG(row, GOST.state.gradeIt, svgEl);
+    renderChartSVG(row, state.gradeIt, svgEl);
     return true;
   }
 
@@ -305,7 +305,7 @@ GOST.gradesUI = (function () {
     lastOnSave = onSave;
     const input = document.getElementById("input-grades-diam");
     input.addEventListener("input", (e) => {
-      GOST.state.gradeDiam = parseDiameter(e.target.value);
+      state.gradeDiam = parseDiameter(e.target.value);
       updateGrades();
       if (lastOnSave) lastOnSave();
     });
@@ -367,25 +367,17 @@ GOST.gradesUI = (function () {
         const chip = e.target.closest(".grade-field-chip[data-jump-field]");
         if (!chip) return;
         const field = chip.dataset.jumpField;
-        if (isHoleField(field)) GOST.state.hole = field;
-        else GOST.state.shaft = field;
-        if (Number.isFinite(GOST.state.gradeDiam) && GOST.state.gradeDiam >= DIAM_MIN && GOST.state.gradeDiam <= DIAM_MAX) {
-          GOST.state.diameter = GOST.state.gradeDiam;
+        if (isHoleField(field)) state.hole = field;
+        else state.shaft = field;
+        if (Number.isFinite(state.gradeDiam) && state.gradeDiam >= DIAM_MIN && state.gradeDiam <= DIAM_MAX) {
+          state.diameter = state.gradeDiam;
           const diamInput = document.getElementById("input-diam");
-          if (diamInput) diamInput.value = GOST.state.gradeDiam;
+          if (diamInput) diamInput.value = state.gradeDiam;
         }
-        if (GOST.app && GOST.app.setModule) GOST.app.setModule("fits");
+        if (onJumpToModule) onJumpToModule("fits");
       });
     }
   }
 
-  return {
-    bindEvents,
-    updateGrades,
-    syncInputFromState,
-    renderWideChartInto,
-    closePicker,
-    repositionPicker,
-    isPickerOpen: () => pickerOpen
-  };
-})();
+export function isPickerOpen() { return pickerOpen; }
+export { bindEvents, updateGrades, syncInputFromState, renderWideChartInto, closePicker, repositionPicker };

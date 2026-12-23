@@ -1,12 +1,11 @@
-/**
- * Рендер и интерактив отдельного модуля «Шероховатость (Ra / Rz · ГОСТ 2789-73)».
- */
-window.GOST = window.GOST || {};
+import * as R from "./data.js";
+import { LIMITS } from "../../core/constants.js";
+import { state, isMobilePortrait } from "../../core/state.js";
+import { positionPopover } from "../../core/popover.js";
+const { ROUGH_MAX, RA_PREF_MAX, RZ_PREF_MAX } = LIMITS;
+let onBeforeOpenPicker = null;
+export function setOnBeforeOpenRoughPicker(fn) { onBeforeOpenPicker = fn; }
 
-GOST.roughnessUI = (function () {
-  const R = GOST.roughness;
-  const { ROUGH_MAX, RA_PREF_MAX, RZ_PREF_MAX } = GOST.LIMITS;
-  const { isMobilePortrait, positionPopover } = GOST.ui;
   const PROFILE = R.buildNormalizedProfile(240);
   let lastIsMobile = isMobilePortrait();
 
@@ -206,7 +205,7 @@ GOST.roughnessUI = (function () {
     const svg = document.getElementById("rough-scale-svg");
     if (!svg) return;
 
-    const param = GOST.state.roughParam;
+    const param = state.roughParam;
     const series = param === "rz" ? R.RZ_SERIES : R.RA_SERIES;
     const minLog = Math.log10(series[0]);
     const maxLog = Math.log10(series[series.length - 1]);
@@ -273,7 +272,6 @@ GOST.roughnessUI = (function () {
   }
 
   function updateRoughness() {
-    const state = GOST.state;
     const param = state.roughParam === "rz" ? "rz" : "ra";
     const val = state.roughValue;
 
@@ -345,14 +343,12 @@ GOST.roughnessUI = (function () {
       closeSeriesPicker();
       return;
     }
-    if (GOST.calcUI && GOST.calcUI.closePicker) GOST.calcUI.closePicker();
-    if (GOST.gradesUI && GOST.gradesUI.closePicker) GOST.gradesUI.closePicker();
-    if (GOST.app && GOST.app.closeModuleMenu) GOST.app.closeModuleMenu();
+    if (onBeforeOpenPicker) onBeforeOpenPicker();
 
     seriesOpen = true;
-    const param = GOST.state.roughParam === "rz" ? "rz" : "ra";
+    const param = state.roughParam === "rz" ? "rz" : "ra";
     const series = param === "rz" ? R.RZ_SERIES : R.RA_SERIES;
-    const cur = GOST.state.roughValue;
+    const cur = state.roughValue;
 
     const pop = document.getElementById("rough-popover");
     pop.classList.toggle("is-hole", param === "ra");
@@ -374,16 +370,16 @@ GOST.roughnessUI = (function () {
   }
 
   function stepValue(delta) {
-    const param = GOST.state.roughParam === "rz" ? "rz" : "ra";
-    const next = R.stepRoughValue(param, GOST.state.roughValue, delta);
-    GOST.state.roughValue = next;
+    const param = state.roughParam === "rz" ? "rz" : "ra";
+    const next = R.stepRoughValue(param, state.roughValue, delta);
+    state.roughValue = next;
     document.getElementById("input-rough").value = R.fmtRoughUm(next);
     updateRoughness();
     if (lastOnSave) lastOnSave();
   }
 
   function setValue(val) {
-    GOST.state.roughValue = val;
+    state.roughValue = val;
     document.getElementById("input-rough").value = R.fmtRoughUm(val);
     updateRoughness();
     if (lastOnSave) lastOnSave();
@@ -394,7 +390,7 @@ GOST.roughnessUI = (function () {
     const input = document.getElementById("input-rough");
 
     input.addEventListener("input", (e) => {
-      GOST.state.roughValue = R.parseRoughValue(e.target.value);
+      state.roughValue = R.parseRoughValue(e.target.value);
       updateRoughness();
       if (lastOnSave) lastOnSave();
     });
@@ -416,9 +412,9 @@ GOST.roughnessUI = (function () {
       const btn = e.target.closest("button[data-rparam]");
       if (!btn) return;
       const nextParam = btn.dataset.rparam;
-      if (nextParam === GOST.state.roughParam) return;
-      const pair = R.computePair(GOST.state.roughParam, GOST.state.roughValue);
-      GOST.state.roughParam = nextParam;
+      if (nextParam === state.roughParam) return;
+      const pair = R.computePair(state.roughParam, state.roughValue);
+      state.roughParam = nextParam;
       const nextVal = pair ? (nextParam === "rz" ? pair.rzStd : pair.raStd) : (nextParam === "rz" ? 6.3 : 1.6);
       setValue(nextVal);
     });
@@ -484,29 +480,21 @@ GOST.roughnessUI = (function () {
     const nowMobile = isMobilePortrait();
     if (nowMobile !== lastIsMobile) {
       lastIsMobile = nowMobile;
-      if (GOST.state.module === "roughness") updateRoughness();
+      if (state.module === "roughness") updateRoughness();
     }
   }
 
   function syncInputFromState() {
-    document.getElementById("input-rough").value = R.fmtRoughUm(GOST.state.roughValue);
+    document.getElementById("input-rough").value = R.fmtRoughUm(state.roughValue);
   }
 
   function renderWideProfileInto(svgEl) {
-    const param = GOST.state.roughParam === "rz" ? "rz" : "ra";
-    const pair = R.computePair(param, GOST.state.roughValue);
+    const param = state.roughParam === "rz" ? "rz" : "ra";
+    const pair = R.computePair(param, state.roughValue);
     if (!pair || !svgEl) return false;
     renderProfileSVG(pair, svgEl, true);
     return true;
   }
 
-  return {
-    bindEvents,
-    updateRoughness,
-    renderWideProfileInto,
-    syncInputFromState,
-    closeSeriesPicker,
-    handleResize,
-    isSeriesPickerOpen: () => seriesOpen
-  };
-})();
+export function isSeriesPickerOpen() { return seriesOpen; }
+export { bindEvents, updateRoughness, renderWideProfileInto, syncInputFromState, closeSeriesPicker, handleResize };

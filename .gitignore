@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+node_modules/
+dist/
 
 # Local agent instructions & code map
 AGENTS.md

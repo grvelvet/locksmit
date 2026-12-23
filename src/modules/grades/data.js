@@ -1,12 +1,7 @@
-/**
- * Данные и расчёты квалитетов (стандартных допусков IT1–IT18) по ГОСТ 25346-89 / ISO 286-1.
- * IT5–IT12 переиспользуются из GOST.data.IT; IT1–IT4 и IT13–IT18 заданы по 13 основным интервалам.
- */
-window.GOST = window.GOST || {};
+import { INTERVALS, IT } from "../fits/data.js";
+import { LIMITS } from "../../core/constants.js";
+const { DIAM_MIN, DIAM_MAX } = LIMITS;
 
-GOST.grades = (function () {
-  const { INTERVALS, IT } = GOST.data;
-  const { DIAM_MIN, DIAM_MAX } = GOST.LIMITS;
 
   // 13 основных интервалов ГОСТ 25346-89 (мм)
   const MAIN_INTERVALS = [
@@ -157,18 +152,8 @@ GOST.grades = (function () {
     return mm.toFixed(5);
   }
 
-  return {
-    MAIN_INTERVALS,
-    ALL_GRADES,
-    PREFERRED_GRADES,
-    isPreferred,
-    GRADE_META,
-    IT_FACTORS,
-    getMainIntervalIndex,
-    getToleranceUm,
-    getToleranceUnit,
-    getGradeRow,
-    fmtGradeUm,
-    fmtGradeMm
-  };
-})();
+export {
+  MAIN_INTERVALS, ALL_GRADES, PREFERRED_GRADES, isPreferred, GRADE_META,
+  IT_FACTORS, getMainIntervalIndex, getToleranceUm, getToleranceUnit,
+  getGradeRow, fmtGradeUm, fmtGradeMm
+};

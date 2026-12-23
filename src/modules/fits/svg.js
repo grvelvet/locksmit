@@ -1,15 +1,6 @@
-/**
- * Интерактивная инженерная SVG-схема полей допусков и посадки (ГОСТ 25347-82):
- * - вертикальная шкала мкм с круглым шагом и сеткой;
- * - штриховка вала и риска «середины» внутри каждого поля;
- * - явная визуализация зазора (Smin/Smax), натяга (Nmin/Nmax) или перекрытия;
- * - формула расчёта прямо в схеме и подсветка причинного перехода при наведении/нажатии на плитку;
- * - автоматический разрыв оси (≈) для далёких пар (например, H6/a11).
- */
-window.GOST = window.GOST || {};
+import { fmtUm, fmtAbsUm } from "./calc.js";
+import { state } from "../../core/state.js";
 
-GOST.svg = (function () {
-  const { fmtUm, fmtAbsUm } = GOST.calc;
 
   const VW = 460;
   const VH = 196;
@@ -539,7 +530,7 @@ GOST.svg = (function () {
 
     const axisTitle = `
       <text x="${AXIS_X - 7}" y="13" text-anchor="end" fill="var(--text-muted)" font-size="9" font-family="var(--font-sans)" font-weight="700">мкм</text>
-      <text x="${AXIS_X + 6}" y="13" text-anchor="start" fill="var(--text-muted)" font-size="9.5" font-family="var(--font-mono)" font-weight="700">Ø${GOST.state.diameter}</text>
+      <text x="${AXIS_X + 6}" y="13" text-anchor="start" fill="var(--text-muted)" font-size="9.5" font-family="var(--font-mono)" font-weight="700">Ø${state.diameter}</text>
     `;
 
     if (!layout.broken) {
@@ -585,7 +576,7 @@ GOST.svg = (function () {
       hatch: false,
       upper: hEs,
       lower: hEi,
-      label: GOST.state.hole,
+      label: state.hole,
       zeroY: layout.zeroY,
       side: "hole"
     }, focus);
@@ -600,7 +591,7 @@ GOST.svg = (function () {
       hatch: true,
       upper: sEs,
       lower: sEi,
-      label: GOST.state.shaft,
+      label: state.shaft,
       zeroY: layout.zeroY,
       side: "shaft"
     }, focus);
@@ -639,8 +630,4 @@ GOST.svg = (function () {
     if (svg) svg.innerHTML = "";
   }
 
-  return {
-    renderFitSVG,
-    clearFitSVG
-  };
-})();
+export { renderFitSVG, clearFitSVG };

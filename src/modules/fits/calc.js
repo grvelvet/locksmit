@@ -1,11 +1,7 @@
-/**
- * Расчёт предельных отклонений, интервалов, посадок и форматирование величин.
- */
-window.GOST = window.GOST || {};
+import { INTERVALS, IT, SHAFT_FUND, DELTA_6, DELTA_7 } from "./data.js";
+import { LIMITS } from "../../core/constants.js";
+const { DIAM_MIN, DIAM_MAX } = LIMITS;
 
-GOST.calc = (function () {
-  const { INTERVALS, IT, SHAFT_FUND, DELTA_6, DELTA_7 } = GOST.data;
-  const { DIAM_MIN, DIAM_MAX } = GOST.LIMITS;
 
   function isHoleField(field) {
     return field && field[0] === field[0].toUpperCase();
@@ -167,15 +163,7 @@ GOST.calc = (function () {
     return val.toFixed(hasFourthDigit ? 4 : 3);
   }
 
-  return {
-    isHoleField,
-    parseDiameter,
-    getIntervalIndex,
-    getDeviations,
-    calculateFit,
-    fmtUm,
-    fmtAbsUm,
-    fmtDevMm,
-    fmtSizeMm
-  };
-})();
+export {
+  isHoleField, parseDiameter, getIntervalIndex, getDeviations,
+  calculateFit, fmtUm, fmtAbsUm, fmtDevMm, fmtSizeMm
+};
