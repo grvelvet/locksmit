@@ -263,6 +263,10 @@
   min-height: 28px;
 }
 
+.popover-close:active {
+  transform: translateY(calc(-50% + 1px));
+}
+
 .popover-body {
   padding: 10px 12px 12px;
   overflow-y: auto;

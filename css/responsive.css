@@ -21,7 +21,8 @@
     --gap: 12px;
   }
   .header-inner,
-  body:not(.view-table) main {
+  body:not(.view-table) main,
+  .site-footer {
     max-width: clamp(1320px, 76vw, 1780px);
   }
   body:not(.view-table) main {
@@ -72,7 +73,8 @@
     font-size: 20px;
   }
   .header-inner,
-  body:not(.view-table) main {
+  body:not(.view-table) main,
+  .site-footer {
     max-width: 2240px;
   }
   header {
@@ -206,6 +208,19 @@
   }
   main {
     margin: 6px auto calc(4px + env(safe-area-inset-bottom));
+  }
+  .site-footer {
+    margin-top: 2px;
+    padding: 4px calc(var(--pad-x) + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(var(--pad-x) + env(safe-area-inset-left));
+  }
+  .footer-inner {
+    padding-top: 7px;
+    font-size: 10.5px;
+    gap: 4px 8px;
+  }
+  .footer-brand,
+  .footer-copy {
+    font-size: 10px;
   }
   .card {
     margin-bottom: 6px;
@@ -791,6 +806,18 @@
   .table-heading {
     font-size: 11px;
   }
+  .site-footer {
+    margin-top: 0;
+    padding: 2px calc(var(--pad-x) + env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) calc(var(--pad-x) + env(safe-area-inset-left));
+  }
+  .footer-inner {
+    padding-top: 4px;
+    font-size: 10px;
+  }
+  .footer-brand,
+  .footer-copy {
+    font-size: 9.5px;
+  }
 }
 
 /* Compact Landscape Phones (e.g. 667×375 iPhone SE): keep full card width, move SVG below */
@@ -869,7 +896,8 @@
   header,
   .calc-band,
   .card-fit,
-  .table-controls {
+  .table-controls,
+  .site-footer {
     display: none !important;
   }
   main,

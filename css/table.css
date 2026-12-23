@@ -30,7 +30,8 @@ body.view-table main {
 }
 
 body.view-table .calc-band,
-body.view-table .card-fit {
+body.view-table .card-fit,
+body.view-table .site-footer {
   display: none;
 }
 
