@@ -88,8 +88,8 @@ GOST.ui = (function () {
       if (typeof saved.tableMode === "string" && VALID_TABLE_MODES.includes(saved.tableMode)) {
         GOST.state.tableMode = saved.tableMode;
       }
-      if (saved.module === "fits" || saved.module === "roughness") {
-        GOST.state.module = saved.module;
+      if (typeof saved.module === "string" && saved.module.trim()) {
+        GOST.state.module = saved.module.trim();
       }
       if (saved.roughParam === "ra" || saved.roughParam === "rz") {
         GOST.state.roughParam = saved.roughParam;

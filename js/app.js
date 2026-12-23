@@ -1,5 +1,5 @@
 /**
- * Точка входа мультисправочника: переключатель модулей («Посадки» / «Шероховатость»),
+ * Точка входа мультисправочника: реестр модулей, переключатель разделов,
  * таблица, контекстная справка, тема и сохранение состояния.
  */
 window.GOST = window.GOST || {};
@@ -10,25 +10,55 @@ GOST.app = (function () {
   const tableUI = GOST.tableUI;
   const roughUI = GOST.roughnessUI;
 
-  const MODULES = {
-    fits: {
-      label: "Посадки",
-      badge: "ГОСТ 25347-82",
-      title: "ГОСТ 25347-82 — Допуски и посадки"
-    },
-    roughness: {
-      label: "Шероховатость",
-      badge: "ГОСТ 2789-73",
-      title: "ГОСТ 2789-73 — Шероховатость (Ra / Rz)"
-    }
-  };
-
+  const MODULES = {};
   let moduleMenuOpen = false;
 
+  function registerModule(def) {
+    if (!def || typeof def.id !== "string" || !def.id.trim()) return false;
+    const id = def.id.trim();
+    MODULES[id] = {
+      id,
+      label: def.label || id,
+      badge: def.badge || "",
+      title: def.title || def.label || id,
+      hasTable: Boolean(def.hasTable),
+      onActivate: typeof def.onActivate === "function" ? def.onActivate : null,
+      onUpdate: typeof def.onUpdate === "function" ? def.onUpdate : null,
+      onTheme: typeof def.onTheme === "function" ? def.onTheme : null,
+      onResize: typeof def.onResize === "function" ? def.onResize : null,
+      closeOverlays: typeof def.closeOverlays === "function" ? def.closeOverlays : null,
+      handleEscape: typeof def.handleEscape === "function" ? def.handleEscape : null
+    };
+    return true;
+  }
+
+  function getModules() {
+    return Object.values(MODULES);
+  }
+
+  function closeAllModuleOverlays() {
+    getModules().forEach((mod) => {
+      if (mod.closeOverlays) mod.closeOverlays();
+    });
+  }
+
+  function syncModuleVisibility(activeId, meta) {
+    document.querySelectorAll("[data-module-panel]").forEach((el) => {
+      el.classList.toggle("is-module-active", el.dataset.modulePanel === activeId);
+    });
+    document.querySelectorAll("[data-module-legend]").forEach((el) => {
+      el.classList.toggle("is-module-active", el.dataset.moduleLegend === activeId);
+    });
+    const tableBtn = document.getElementById("btn-table-toggle");
+    if (tableBtn) {
+      tableBtn.hidden = !meta.hasTable;
+    }
+  }
+
   function updateAll() {
-    calcUI.updateCalculator();
-    tableUI.renderReferenceTable();
-    roughUI.updateRoughness();
+    getModules().forEach((mod) => {
+      if (mod.onUpdate) mod.onUpdate();
+    });
     saveState();
   }
 
@@ -50,8 +80,7 @@ GOST.app = (function () {
       closeModuleMenu();
       return;
     }
-    calcUI.closePicker();
-    roughUI.closeSeriesPicker();
+    closeAllModuleOverlays();
     moduleMenuOpen = true;
     const pop = document.getElementById("module-popover");
     pop.querySelectorAll(".module-option").forEach((btn) => {
@@ -63,11 +92,12 @@ GOST.app = (function () {
     repositionModuleMenu();
   }
 
-  function setModule(mod, skipSave) {
-    const key = MODULES[mod] ? mod : "fits";
+  function setModule(modId, skipSave) {
+    const key = MODULES[modId] ? modId : "fits";
     const meta = MODULES[key];
-    calcUI.closePicker();
-    roughUI.closeSeriesPicker();
+    if (!meta) return;
+
+    closeAllModuleOverlays();
     closeModuleMenu();
     if (GOST.state.tableOpen) tableUI.setTableOpen(false);
     if (GOST.state.legendOpen) setLegendOpen(false);
@@ -77,13 +107,9 @@ GOST.app = (function () {
     document.getElementById("brand-badge").textContent = meta.badge;
     document.getElementById("module-btn-label").textContent = meta.label;
     document.title = meta.title;
+    syncModuleVisibility(key, meta);
 
-    if (key === "roughness") {
-      roughUI.syncInputFromState();
-      roughUI.updateRoughness();
-    } else {
-      calcUI.updateCalculator();
-    }
+    if (meta.onActivate) meta.onActivate();
     window.scrollTo(0, 0);
     if (!skipSave) saveState();
   }
@@ -91,8 +117,7 @@ GOST.app = (function () {
   function setLegendOpen(open) {
     const next = Boolean(open);
     if (next) {
-      calcUI.closePicker();
-      roughUI.closeSeriesPicker();
+      closeAllModuleOverlays();
       closeModuleMenu();
       if (GOST.state.tableOpen) tableUI.setTableOpen(false);
     }
@@ -104,6 +129,50 @@ GOST.app = (function () {
       btn.setAttribute("aria-pressed", String(next));
     }
     if (next) window.scrollTo(0, 0);
+  }
+
+  function registerBuiltinModules() {
+    registerModule({
+      id: "fits",
+      label: "Посадки",
+      badge: "ГОСТ 25347-82",
+      title: "ГОСТ 25347-82 — Допуски и посадки",
+      hasTable: true,
+      onActivate: () => calcUI.updateCalculator(),
+      onUpdate: () => {
+        calcUI.updateCalculator();
+        tableUI.renderReferenceTable();
+      },
+      onTheme: () => calcUI.updateCalculator(),
+      onResize: () => calcUI.repositionPicker(),
+      closeOverlays: () => calcUI.closePicker(),
+      handleEscape: () => {
+        if (!calcUI.isPickerOpen()) return false;
+        calcUI.closePicker();
+        return true;
+      }
+    });
+
+    registerModule({
+      id: "roughness",
+      label: "Шероховатость",
+      badge: "ГОСТ 2789-73",
+      title: "ГОСТ 2789-73 — Шероховатость (Ra / Rz)",
+      hasTable: false,
+      onActivate: () => {
+        roughUI.syncInputFromState();
+        roughUI.updateRoughness();
+      },
+      onUpdate: () => roughUI.updateRoughness(),
+      onTheme: () => roughUI.updateRoughness(),
+      onResize: () => roughUI.handleResize(),
+      closeOverlays: () => roughUI.closeSeriesPicker(),
+      handleEscape: () => {
+        if (!roughUI.isSeriesPickerOpen()) return false;
+        roughUI.closeSeriesPicker();
+        return true;
+      }
+    });
   }
 
   function initHeaderActions() {
@@ -118,8 +187,7 @@ GOST.app = (function () {
 
     document.getElementById("picker-backdrop").addEventListener("click", () => {
       closeModuleMenu();
-      calcUI.closePicker();
-      roughUI.closeSeriesPicker();
+      closeAllModuleOverlays();
     });
 
     document.getElementById("btn-legend-toggle").addEventListener("click", () => {
@@ -135,13 +203,15 @@ GOST.app = (function () {
       if (e.key !== "Escape") return;
       if (GOST.fullscreen && GOST.fullscreen.isOpen()) {
         GOST.fullscreen.close();
-      } else if (moduleMenuOpen) {
+        return;
+      }
+      if (moduleMenuOpen) {
         closeModuleMenu();
-      } else if (calcUI.isPickerOpen()) {
-        calcUI.closePicker();
-      } else if (roughUI.isSeriesPickerOpen()) {
-        roughUI.closeSeriesPicker();
-      } else if (GOST.state.legendOpen) {
+        return;
+      }
+      const handledByModule = getModules().some((mod) => mod.handleEscape && mod.handleEscape());
+      if (handledByModule) return;
+      if (GOST.state.legendOpen) {
         setLegendOpen(false);
       } else if (GOST.state.tableOpen) {
         tableUI.setTableOpen(false);
@@ -150,15 +220,17 @@ GOST.app = (function () {
 
     window.addEventListener("resize", () => {
       repositionModuleMenu();
-      calcUI.repositionPicker();
-      roughUI.handleResize();
+      getModules().forEach((mod) => {
+        if (mod.onResize) mod.onResize();
+      });
     });
 
     document.getElementById("btn-theme").addEventListener("click", () => {
       const next = GOST.state.theme === "light" ? "dark" : "light";
       applyTheme(next);
-      calcUI.updateCalculator();
-      roughUI.updateRoughness();
+      getModules().forEach((mod) => {
+        if (mod.onTheme) mod.onTheme();
+      });
     });
   }
 
@@ -167,6 +239,7 @@ GOST.app = (function () {
     loadState();
     document.getElementById("input-diam").value = GOST.state.diameter;
 
+    registerBuiltinModules();
     initHeaderActions();
     calcUI.renderFieldControls();
     calcUI.bindEvents(() => updateAll());
@@ -184,6 +257,8 @@ GOST.app = (function () {
   init();
 
   return {
+    registerModule,
+    getModules,
     setModule,
     setLegendOpen,
     closeModuleMenu

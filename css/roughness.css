@@ -1,21 +1,4 @@
-/* Multi-Handbook Module Visibility & Roughness Module (ГОСТ 2789-73) */
-body[data-module="fits"] #band-roughness,
-body[data-module="fits"] .legend-roughness {
-  display: none;
-}
-
-body[data-module="roughness"] #band-calc,
-body[data-module="roughness"] #band-fit,
-body[data-module="roughness"] #band-table,
-body[data-module="roughness"] #btn-table-toggle,
-body[data-module="roughness"] .legend-fits {
-  display: none;
-}
-
-body.view-legend #band-roughness {
-  display: none;
-}
-
+/* Multi-Handbook Module Switcher & Roughness Module (ГОСТ 2789-73) */
 /* Header Module Switcher Button */
 .module-btn {
   display: inline-flex;
@@ -475,10 +458,6 @@ body.view-legend #band-roughness {
 }
 
 @media (orientation: landscape) and (max-height: 540px) {
-  body[data-module="roughness"]:not(.view-legend) main {
-    display: block;
-    max-width: 100%;
-  }
   .rough-seg {
     height: 34px;
     width: auto;

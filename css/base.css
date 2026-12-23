@@ -239,6 +239,10 @@ header {
   transform: translateY(1px);
 }
 
+.btn[hidden] {
+  display: none;
+}
+
 .btn-sm {
   min-height: 28px;
   padding: 3px 9px;
@@ -285,6 +289,14 @@ main {
   max-width: 1320px;
   margin: var(--gap) auto calc(12px + env(safe-area-inset-bottom));
   padding: 0 calc(var(--pad-x) + env(safe-area-inset-right)) 0 calc(var(--pad-x) + env(safe-area-inset-left));
+}
+
+/* Generic Multi-Module Visibility */
+[data-module-panel]:not(.is-module-active),
+[data-module-legend]:not(.is-module-active),
+body.view-legend [data-module-panel],
+body.view-table [data-module-panel] {
+  display: none !important;
 }
 
 /* Cards */

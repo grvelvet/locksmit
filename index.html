@@ -43,7 +43,7 @@
 
 <main>
   <!-- MAIN VIEW: CALCULATOR -->
-  <section class="calc-band" id="band-calc">
+  <section class="calc-band is-module-active" id="band-calc" data-module-panel="fits">
     <div class="card command-bar">
       <div class="diam-stepper">
         <button type="button" class="step-btn" id="btn-diam-dec" title="Уменьшить на 1 мм" aria-label="Уменьшить диаметр на 1 мм">−</button>
@@ -154,7 +154,7 @@
   </section>
 
   <!-- MAIN VIEW: FIT & SVG DIAGRAM -->
-  <section class="card card-fit" id="band-fit">
+  <section class="card card-fit is-module-active" id="band-fit" data-module-panel="fits">
     <div class="card-title fit-card-title">
       <span class="fit-title-left">
         <span>Посадка</span>
@@ -175,7 +175,7 @@
   </section>
 
   <!-- MAIN VIEW: ROUGHNESS MODULE (ГОСТ 2789-73) -->
-  <section id="band-roughness" aria-label="Шероховатость поверхности ГОСТ 2789-73">
+  <section id="band-roughness" data-module-panel="roughness" aria-label="Шероховатость поверхности ГОСТ 2789-73">
     <div class="card command-bar rough-cmd">
       <div class="segmented rough-seg" id="rough-param-toggle" role="group" aria-label="Параметр шероховатости">
         <button type="button" class="active" data-rparam="ra">Ra</button>
@@ -285,7 +285,7 @@
       </button>
     </div>
 
-    <div class="legend-grid legend-fits">
+    <div class="legend-grid legend-fits is-module-active" data-module-legend="fits">
       <article class="legend-block">
         <h3 class="legend-title">Как читать запись</h3>
         <div class="legend-example">
@@ -371,7 +371,7 @@
       </article>
     </div>
 
-    <div class="legend-grid legend-roughness">
+    <div class="legend-grid legend-roughness" data-module-legend="roughness">
       <article class="legend-block">
         <h3 class="legend-title">Параметры Ra и Rz</h3>
         <dl class="legend-list">

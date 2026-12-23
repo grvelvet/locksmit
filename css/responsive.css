@@ -584,7 +584,7 @@
   .btn-label {
     display: none;
   }
-  body:not(.view-table):not(.view-legend) main {
+  body[data-module="fits"]:not(.view-table):not(.view-legend) main {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(240px, 36vw, 350px);
     grid-template-rows: auto auto auto;
@@ -593,12 +593,12 @@
     padding: 0 calc(var(--pad-x) + env(safe-area-inset-right)) 0 calc(var(--pad-x) + env(safe-area-inset-left));
     max-width: 100%;
   }
-  body:not(.view-table):not(.view-legend) .calc-band,
-  body:not(.view-table):not(.view-legend) .card-fit,
-  body:not(.view-table):not(.view-legend) .fit-grid {
+  body[data-module="fits"]:not(.view-table):not(.view-legend) .calc-band,
+  body[data-module="fits"]:not(.view-table):not(.view-legend) .card-fit,
+  body[data-module="fits"]:not(.view-table):not(.view-legend) .fit-grid {
     display: contents;
   }
-  body:not(.view-table):not(.view-legend) .card-fit .card-title {
+  body[data-module="fits"]:not(.view-table):not(.view-legend) .card-fit .card-title {
     display: none;
   }
   .command-bar {
@@ -795,7 +795,7 @@
 
 /* Compact Landscape Phones (e.g. 667×375 iPhone SE): keep full card width, move SVG below */
 @media (orientation: landscape) and (max-height: 540px) and (max-width: 780px) {
-  body:not(.view-table):not(.view-legend) main {
+  body[data-module="fits"]:not(.view-table):not(.view-legend) main {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto auto auto;
   }
@@ -817,7 +817,7 @@
     min-height: 24px;
     padding: 2px 6px;
   }
-  body:not(.view-table):not(.view-legend) main {
+  body[data-module="fits"]:not(.view-table):not(.view-legend) main {
     gap: 4px;
     margin: 3px auto calc(3px + env(safe-area-inset-bottom));
   }
