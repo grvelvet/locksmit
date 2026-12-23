@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <!-- Zero reference line -->
+  <line x1="10" y1="36" x2="54" y2="36" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+  <!-- Hole tolerance zone (blue, H7-style above 0) -->
+  <rect x="14" y="16" width="16" height="20" rx="3" fill="#142a38" stroke="#5bb8e8" stroke-width="3"/>
+  <!-- Shaft tolerance zone (amber, k6-style overlapping) -->
+  <rect x="34" y="23" width="16" height="25" rx="3" fill="#2d2213" stroke="#e6a84c" stroke-width="3"/>
+  <!-- Precision diagonal hatch hint on shaft -->
+  <line x1="36" y1="30" x2="42" y2="24" stroke="#e6a84c" stroke-width="1.5" stroke-opacity="0.55"/>
+  <line x1="36" y1="38" x2="48" y2="26" stroke="#e6a84c" stroke-width="1.5" stroke-opacity="0.55"/>
+  <line x1="36" y1="46" x2="48" y2="34" stroke="#e6a84c" stroke-width="1.5" stroke-opacity="0.55"/>
+  <line x1="42" y1="47" x2="48" y2="41" stroke="#e6a84c" stroke-width="1.5" stroke-opacity="0.55"/>
+</svg>

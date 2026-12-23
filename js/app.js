@@ -234,6 +234,20 @@ GOST.app = (function () {
     });
   }
 
+  function registerServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    const isSecureLocal =
+      window.location.protocol === "https:" ||
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    if (!isSecureLocal) return;
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {
+        // Игнорируем сбой регистрации в ограниченных окружениях
+      });
+    });
+  }
+
   function init() {
     applyTheme(loadTheme());
     loadState();
@@ -252,6 +266,7 @@ GOST.app = (function () {
 
     updateAll();
     setModule(GOST.state.module, true);
+    registerServiceWorker();
   }
 
   init();

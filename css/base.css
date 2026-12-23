@@ -489,8 +489,7 @@ body.diagram-fs-open {
   justify-content: center;
   flex-wrap: wrap;
   gap: 6px 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
+  padding-top: 6px;
   font-size: 11.5px;
   letter-spacing: 0.02em;
   color: var(--text-muted);
