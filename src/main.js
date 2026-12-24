@@ -250,7 +250,7 @@ function registerFullscreenHandlers() {
 
   bindFullscreenTrigger("fit-svg-box", "fit");
   bindFullscreenTrigger("rough-svg-box", "rough");
-  bindFullscreenTrigger("grades-svg-box", "grade");
+  bindFullscreenTrigger("btn-grades-expand", "grade");
   initFullscreenEvents();
 }
 

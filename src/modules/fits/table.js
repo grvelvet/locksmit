@@ -98,9 +98,6 @@ export function setOnBeforeOpenTable(fn) { onBeforeOpenTable = fn; }
   }
 
   function setTableOpen(open) {
-    if (open && GOST.calcUI && GOST.calcUI.closePicker) {
-      GOST.calcUI.closePicker();
-    }
     if (open && onBeforeOpenTable) onBeforeOpenTable();
     state.tableOpen = Boolean(open);
     document.body.classList.toggle("view-table", state.tableOpen);

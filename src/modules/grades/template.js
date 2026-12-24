@@ -57,11 +57,11 @@ export const gradesMainHTML = `
         <span>Сравнение квалитетов IT1–IT18</span>
         <span class="fit-pill fit-transition grades-title-pill" id="grades-group-mobile">Ходовые</span>
       </div>
-      <div class="grades-svg-box" id="grades-svg-box" role="button" tabindex="0" aria-label="Открыть диаграмму квалитетов на весь экран">
+      <div class="grades-svg-box" id="grades-svg-box">
         <svg id="grades-svg" viewBox="0 0 640 196" width="100%" aria-label="Логарифмическая диаграмма допусков IT1–IT18"></svg>
-        <span class="svg-expand-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-        </span>
+        <button type="button" class="svg-expand-badge grades-expand-btn" id="btn-grades-expand" title="Открыть диаграмму на весь экран" aria-label="Открыть диаграмму квалитетов на весь экран">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </button>
       </div>
     </div>
 

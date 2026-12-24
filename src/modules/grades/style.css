@@ -120,7 +120,18 @@
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
   padding: 6px 10px;
+}
+
+.grades-expand-btn {
+  pointer-events: auto;
   cursor: pointer;
+  opacity: 0.85;
+}
+
+.grades-expand-btn:hover {
+  opacity: 1;
+  color: var(--primary);
+  border-color: var(--primary);
 }
 
 #grades-svg {
