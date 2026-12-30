@@ -8,45 +8,47 @@ export const roughnessMainHTML = `
         <button type="button" data-rparam="rz">Rz</button>
       </div>
 
-      <div class="diam-stepper rough-stepper">
-        <button type="button" class="step-btn" id="btn-rough-dec" title="Предыдущее значение ряда ГОСТ" aria-label="Уменьшить шероховатость">−</button>
-        <div class="diam-input-wrap">
-          <label for="input-rough" id="rough-input-label">Ra</label>
-          <input type="text" id="input-rough" value="1.6" inputmode="decimal" autocomplete="off" aria-label="Значение шероховатости в мкм">
-          <span class="diam-unit">мкм</span>
+      <div class="rough-input-combo">
+        <div class="diam-stepper rough-stepper">
+          <button type="button" class="step-btn" id="btn-rough-dec" title="Предыдущее значение ряда ГОСТ" aria-label="Уменьшить шероховатость">−</button>
+          <div class="diam-input-wrap">
+            <label for="input-rough" id="rough-input-label">Ra</label>
+            <input type="text" id="input-rough" value="1.6" inputmode="decimal" autocomplete="off" aria-label="Значение шероховатости в мкм">
+            <span class="diam-unit">мкм</span>
+          </div>
+          <button type="button" class="step-btn" id="btn-rough-inc" title="Следующее значение ряда ГОСТ" aria-label="Увеличить шероховатость">+</button>
         </div>
-        <button type="button" class="step-btn" id="btn-rough-inc" title="Следующее значение ряда ГОСТ" aria-label="Увеличить шероховатость">+</button>
-      </div>
 
-      <div class="select-wrap rough-picker-wrap">
-        <button type="button" id="btn-rough-picker" class="picker-btn rough-picker-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Выбрать из ряда ГОСТ 2789-73">
-          <span class="rough-picker-text">Ряд <span class="mono" id="rough-picker-label">Ra</span></span>
-          <svg class="picker-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
+        <div class="select-wrap rough-picker-wrap">
+          <button type="button" id="btn-rough-picker" class="picker-btn rough-picker-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Выбрать из ряда ГОСТ 2789-73">
+            <span class="rough-picker-text">Ряд <span class="mono param-case" id="rough-picker-label">Ra</span></span>
+            <svg class="picker-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
       </div>
 
       <div class="interval-badge">
-        <span>ГОСТ 2789-73</span>
+        <span>ГОСТ&nbsp;2789&#8209;73</span>
       </div>
 
-      <span class="fit-pill fit-clearance" id="rough-pref-badge">Предп. Ra</span>
+      <span class="fit-pill fit-clearance" id="rough-pref-badge">ПРЕДПОЧТ.&nbsp;<span class="param-case">Ra</span></span>
     </div>
 
     <div class="grid-2 rough-cards" id="rough-cards">
       <div class="card zone-card hole rough-card" data-rfocus="ra" role="button" tabindex="0" aria-pressed="false" title="Подсветить Ra на профиле">
         <div class="zone-header">
-          <div class="zone-title">Ra · среднее отклонение</div>
+          <div class="zone-title"><span class="param-case">Ra</span> · среднее</div>
         </div>
         <div class="rough-card-main">
           <div class="rough-val mono" id="rough-ra-val">1.6 <span class="unit">мкм</span></div>
           <div class="rough-mm mono" id="rough-ra-mm">0.0016 мм</div>
-          <div class="rough-note" id="rough-ra-note">стандартный ряд ГОСТ 2789-73</div>
+          <div class="rough-note" id="rough-ra-note">ряд ГОСТ&nbsp;2789&#8209;73</div>
         </div>
       </div>
 
       <div class="card zone-card shaft rough-card" data-rfocus="rz" role="button" tabindex="0" aria-pressed="false" title="Подсветить Rz на профиле">
         <div class="zone-header">
-          <div class="zone-title">Rz · по 10 точкам</div>
+          <div class="zone-title"><span class="param-case">Rz</span> · 10 точек</div>
         </div>
         <div class="rough-card-main">
           <div class="rough-val mono" id="rough-rz-val">≈ 6.4 <span class="unit">мкм</span></div>
@@ -59,7 +61,7 @@ export const roughnessMainHTML = `
     <div class="card rough-diagram-card">
       <div class="card-title rough-diagram-title">
         <span>Профиль и диаграмма<span class="rough-title-ext"> шероховатости</span></span>
-        <span class="fit-pill fit-clearance rough-title-pill" id="rough-pref-mobile">Предп. Ra</span>
+        <span class="fit-pill fit-clearance rough-title-pill" id="rough-pref-mobile">ПРЕДПОЧТ.&nbsp;<span class="param-case">Ra</span></span>
       </div>
       <div class="rough-svg-stack">
         <div class="rough-svg-box" id="rough-svg-box" role="button" tabindex="0" aria-label="Открыть схему шероховатости на весь экран">

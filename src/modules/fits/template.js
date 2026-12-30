@@ -42,7 +42,10 @@ export const fitsMainHTML = `
       <!-- HOLE CARD -->
       <div class="card zone-card hole">
         <div class="zone-header">
-          <div class="zone-title">Отверстие</div>
+          <div class="zone-title-wrap">
+            <div class="zone-title">Отверстие</div>
+            <div class="zone-tol mono" id="hole-tol">TD = 25 мкм</div>
+          </div>
           <div class="dev-mm-stack mono">
             <span id="hole-es-mm">+0.025</span>
             <span id="hole-ei-mm">0.000</span>
@@ -66,10 +69,7 @@ export const fitsMainHTML = `
         </div>
 
         <div class="target-row">
-          <div class="target-meta">
-            <span class="target-title">Середина</span>
-            <span class="tol-width mono" id="hole-tol">IT 25 мкм</span>
-          </div>
+          <span class="target-title">Середина</span>
           <div class="target-val mono" id="hole-mid">40.0125 <span class="unit">мм</span></div>
         </div>
       </div>
@@ -77,7 +77,10 @@ export const fitsMainHTML = `
       <!-- SHAFT CARD -->
       <div class="card zone-card shaft">
         <div class="zone-header">
-          <div class="zone-title">Вал</div>
+          <div class="zone-title-wrap">
+            <div class="zone-title">Вал</div>
+            <div class="zone-tol mono" id="shaft-tol">Td = 16 мкм</div>
+          </div>
           <div class="dev-mm-stack mono">
             <span id="shaft-es-mm">+0.018</span>
             <span id="shaft-ei-mm">+0.002</span>
@@ -101,10 +104,7 @@ export const fitsMainHTML = `
         </div>
 
         <div class="target-row">
-          <div class="target-meta">
-            <span class="target-title">Середина</span>
-            <span class="tol-width mono" id="shaft-tol">IT 16 мкм</span>
-          </div>
+          <span class="target-title">Середина</span>
           <div class="target-val mono" id="shaft-mid">40.010 <span class="unit">мм</span></div>
         </div>
       </div>

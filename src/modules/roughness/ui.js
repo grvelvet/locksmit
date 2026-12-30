@@ -112,11 +112,13 @@ export function setOnBeforeOpenRoughPicker(fn) { onBeforeOpenPicker = fn; }
       .map((v) => `<circle cx="${mapX(v.x).toFixed(1)}" cy="${mapY(v.y).toFixed(1)}" r="${extRadius}" fill="var(--shaft-color)" stroke="var(--surface-3)" stroke-width="1.2" opacity="${extOpacity}" />`)
       .join("");
 
-    // Деления оси Y (строго: +Rz/2, +Ra, 0 (m), −Rz/2 — без сбивающего −Ra)
+    // Деления оси Y (симметрично относительно средней линии 0: +Rz/2, +Ra, 0, −Ra, −Rz/2)
+    const yRaBot = mapY(-raNorm);
     const yTicks = [
       { y: yPeakAvg, label: "+" + R.fmtRoughUm(pair.rz / 2), zero: false },
       { y: yRaTop, label: "+" + R.fmtRoughUm(pair.ra), zero: false },
       { y: MID_Y, label: "0", zero: true },
+      { y: yRaBot, label: "−" + R.fmtRoughUm(pair.ra), zero: false },
       { y: yValAvg, label: "−" + R.fmtRoughUm(pair.rz / 2), zero: false }
     ].map((t) => `
       <line x1="${AXIS_X}" y1="${t.y.toFixed(1)}" x2="${PLOT_R}" y2="${t.y.toFixed(1)}" stroke="${t.zero ? "var(--text-muted)" : "var(--border)"}" stroke-width="${t.zero ? "1.35" : "0.75"}" ${t.zero ? 'stroke-dasharray="5,3"' : 'opacity="0.55"'} />
@@ -291,17 +293,17 @@ export function setOnBeforeOpenRoughPicker(fn) { onBeforeOpenPicker = fn; }
     const prefMob = document.getElementById("rough-pref-mobile");
     if (pair.preferred === "ra") {
       prefBadge.className = "fit-pill fit-clearance";
-      prefBadge.textContent = "Предп. Ra";
+      prefBadge.innerHTML = 'ПРЕДПОЧТ.&nbsp;<span class="param-case">Ra</span>';
       if (prefMob) {
         prefMob.className = "fit-pill fit-clearance rough-title-pill";
-        prefMob.textContent = "Предп. Ra";
+        prefMob.innerHTML = 'ПРЕДПОЧТ.&nbsp;<span class="param-case">Ra</span>';
       }
     } else {
       prefBadge.className = "fit-pill fit-transition";
-      prefBadge.textContent = "Предп. Rz";
+      prefBadge.innerHTML = 'ПРЕДПОЧТ.&nbsp;<span class="param-case">Rz</span>';
       if (prefMob) {
         prefMob.className = "fit-pill fit-transition rough-title-pill";
-        prefMob.textContent = "Предп. Rz";
+        prefMob.innerHTML = 'ПРЕДПОЧТ.&nbsp;<span class="param-case">Rz</span>';
       }
     }
 
@@ -310,13 +312,13 @@ export function setOnBeforeOpenRoughPicker(fn) { onBeforeOpenPicker = fn; }
     document.getElementById("rough-ra-val").innerHTML = `${raPrefix}${R.fmtRoughUm(pair.ra)} <span class="unit">мкм</span>`;
     document.getElementById("rough-ra-mm").textContent = `${raPrefix}${R.fmtRoughMm(pair.ra)} мм`;
     document.getElementById("rough-ra-note").textContent = param === "ra"
-      ? (pair.isStandard ? "стандартный ряд ГОСТ 2789-73" : `ближ. по ряду: ${R.fmtRoughUm(pair.raStd)} мкм`)
+      ? (pair.isStandard ? "стандартный ряд ГОСТ\u00A02789\u201173" : `ближ. по ряду: ${R.fmtRoughUm(pair.raStd)} мкм`)
       : `диап. ${R.fmtRoughUm(pair.raLow)}–${R.fmtRoughUm(pair.raHigh)} мкм (ряд: ${R.fmtRoughUm(pair.raStd)})`;
 
     document.getElementById("rough-rz-val").innerHTML = `${rzPrefix}${R.fmtRoughUm(pair.rz)} <span class="unit">мкм</span>`;
     document.getElementById("rough-rz-mm").textContent = `${rzPrefix}${R.fmtRoughMm(pair.rz)} мм`;
     document.getElementById("rough-rz-note").textContent = param === "rz"
-      ? (pair.isStandard ? "стандартный ряд ГОСТ 2789-73" : `ближ. по ряду: ${R.fmtRoughUm(pair.rzStd)} мкм`)
+      ? (pair.isStandard ? "стандартный ряд ГОСТ\u00A02789\u201173" : `ближ. по ряду: ${R.fmtRoughUm(pair.rzStd)} мкм`)
       : `диап. ${R.fmtRoughUm(pair.rzLow)}–${R.fmtRoughUm(pair.rzHigh)} мкм (ряд: ${R.fmtRoughUm(pair.rzStd)})`;
 
     renderProfileSVG(pair);

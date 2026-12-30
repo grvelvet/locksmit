@@ -154,13 +154,33 @@
 
 /* Comparative IT1–IT18 Table */
 .grades-table-card {
+  position: relative;
   margin-bottom: 0;
   padding: 0;
   overflow: hidden;
 }
 
+.grades-table-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  background: linear-gradient(to right, transparent, var(--surface));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.grades-table-card.has-scroll-hint::after {
+  opacity: 1;
+}
+
 .grades-table-wrap {
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
@@ -215,6 +235,7 @@
 .g-col-it {
   font-weight: 800;
   color: var(--text);
+  min-width: 98px;
 }
 
 .g-pref-tag {
@@ -258,7 +279,18 @@
 
 .g-col-proc {
   color: var(--text-muted);
-  white-space: normal;
+  white-space: nowrap;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+/* Compact portrait / short-height preview: hide tiny inactive bar labels & redundant SVG titles, keep fullscreen full */
+@media (orientation: portrait), (max-height: 480px) {
+  #grades-svg .grade-bar:not(.is-active) .grade-bar-val,
+  #grades-svg .grade-chart-subtitle,
+  #grades-svg .grade-chart-xtitle {
+    display: none;
+  }
 }
 
 /* Responsive */

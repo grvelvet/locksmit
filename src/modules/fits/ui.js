@@ -98,7 +98,8 @@ export function setOnBeforeOpenFitsPicker(fn) { onBeforeOpenPicker = fn; }
     document.getElementById(`${prefix}-um-str`).textContent = `${fmtUm(es)} / ${fmtUm(ei)} мкм`;
     document.getElementById(`${prefix}-min`).innerHTML = `${fmtSizeMm(d, ei)} <span class="unit">мм</span>`;
     document.getElementById(`${prefix}-max`).innerHTML = `${fmtSizeMm(d, es)} <span class="unit">мм</span>`;
-    document.getElementById(`${prefix}-tol`).textContent = `IT ${fmtAbsUm(itVal)} мкм`;
+    const tolLabel = prefix === "hole" ? "TD" : "Td";
+    document.getElementById(`${prefix}-tol`).textContent = `${tolLabel} = ${fmtAbsUm(itVal)} мкм`;
     document.getElementById(`${prefix}-mid`).innerHTML = `${fmtSizeMm(d, midUm)} <span class="unit">мм</span>`;
   }
 
@@ -161,7 +162,7 @@ export function setOnBeforeOpenFitsPicker(fn) { onBeforeOpenPicker = fn; }
         metricCard("sMin", "Мин. зазор", `<span class="val-clearance">${fmtDevMm(fit.sMin)}</span> <span class="unit">мм</span>`, `${fmtUm(fit.sMin)} мкм`) +
         metricCard("sMax", "Макс. зазор", `<span class="val-clearance">${fmtDevMm(fit.sMax)}</span> <span class="unit">мм</span>`, `${fmtUm(fit.sMax)} мкм`) +
         metricCard("mean", "Средний зазор", `${fmtDevMm(fit.meanClearance)} <span class="unit">мм</span>`, `${fmtUm(fit.meanClearance)} мкм`) +
-        metricCard("tol", "Допуск", `${fmtDevMm(fit.fitTol).replace("+", "")} <span class="unit">мм</span>`, `${fmtAbsUm(fit.fitTol)} мкм`);
+        metricCard("tol", "Допуск посадки", `${fmtDevMm(fit.fitTol).replace("+", "")} <span class="unit">мм</span>`, `${fmtAbsUm(fit.fitTol)} мкм`);
     } else if (fit.kind === "interference") {
       fitType = "Натяг";
       fitClass = "fit-interference";
@@ -169,7 +170,7 @@ export function setOnBeforeOpenFitsPicker(fn) { onBeforeOpenPicker = fn; }
         metricCard("nMin", "Мин. натяг", `<span class="val-interference">${fmtDevMm(fit.nMin)}</span> <span class="unit">мм</span>`, `${fmtUm(fit.nMin)} мкм`) +
         metricCard("nMax", "Макс. натяг", `<span class="val-interference">${fmtDevMm(fit.nMax)}</span> <span class="unit">мм</span>`, `${fmtUm(fit.nMax)} мкм`) +
         metricCard("mean", "Средний натяг", `${fmtDevMm(fit.nMean)} <span class="unit">мм</span>`, `${fmtUm(fit.nMean)} мкм`) +
-        metricCard("tol", "Допуск", `${fmtDevMm(fit.fitTol).replace("+", "")} <span class="unit">мм</span>`, `${fmtAbsUm(fit.fitTol)} мкм`);
+        metricCard("tol", "Допуск посадки", `${fmtDevMm(fit.fitTol).replace("+", "")} <span class="unit">мм</span>`, `${fmtAbsUm(fit.fitTol)} мкм`);
     } else {
       fitType = "Переходная";
       fitClass = "fit-transition";
@@ -183,7 +184,7 @@ export function setOnBeforeOpenFitsPicker(fn) { onBeforeOpenPicker = fn; }
         metricCard("sMax", "Макс. зазор", `<span class="val-clearance">${fmtDevMm(fit.sMax)}</span> <span class="unit">мм</span>`, `${fmtUm(fit.sMax)} мкм`) +
         metricCard("nMax", "Макс. натяг", `<span class="val-interference">${fmtDevMm(fit.nMax)}</span> <span class="unit">мм</span>`, `${fmtUm(fit.nMax)} мкм`) +
         metricCard("mean", "Среднее", meanHtml, meanSub) +
-        metricCard("tol", "Допуск", `${fmtDevMm(fit.fitTol).replace("+", "")} <span class="unit">мм</span>`, `${fmtAbsUm(fit.fitTol)} мкм`);
+        metricCard("tol", "Допуск посадки", `${fmtDevMm(fit.fitTol).replace("+", "")} <span class="unit">мм</span>`, `${fmtAbsUm(fit.fitTol)} мкм`);
     }
 
     fitBanner.className = "fit-pill " + fitClass;

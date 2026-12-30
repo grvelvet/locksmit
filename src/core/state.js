@@ -42,11 +42,17 @@ export function saveTheme(theme) {
 
 export function applyTheme(theme) {
   state.theme = theme === "dark" ? "dark" : "light";
+  const themeColor = state.theme === "dark" ? "#0f1115" : "#eceff4";
   if (state.theme === "dark") {
     document.documentElement.setAttribute("data-theme", "dark");
   } else {
     document.documentElement.removeAttribute("data-theme");
   }
+  const metas = document.querySelectorAll('meta[name="theme-color"]');
+  metas.forEach((meta) => {
+    meta.removeAttribute("media");
+    meta.setAttribute("content", themeColor);
+  });
   saveTheme(state.theme);
 }
 

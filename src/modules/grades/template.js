@@ -74,7 +74,7 @@ export const gradesMainHTML = `
               <th class="g-col-um">мкм</th>
               <th class="g-col-mm">мм</th>
               <th class="g-col-ki">k·i</th>
-              <th class="g-col-ra">Ra, мкм</th>
+              <th class="g-col-ra"><span class="param-case">Ra</span>, мкм</th>
               <th>Типовая обработка</th>
             </tr>
           </thead>
@@ -104,7 +104,7 @@ export const gradesLegendHTML = `
           <div class="legend-row"><dt><span class="fit-pill fit-transition legend-pill">Ходовые</span></dt><dd><code>IT7–IT11</code> — массовые соединения (<code>H7/k6</code>, <code>H8/f7</code>, <code>H11/d11</code>).</dd></div>
           <div class="legend-row"><dt><span class="fit-pill fit-interference legend-pill">Свободные</span></dt><dd><code>IT12–IT18</code> — неответственные размеры, заготовки, литьё, неуказанные допуски (<code>IT14/2</code>).</dd></div>
           <div class="legend-row"><dt class="mono">Ra</dt><dd>Указаны типовые ориентировочные диапазоны шероховатости для метода обработки.</dd></div>
-          <div class="legend-row"><dt><span class="g-pref-tag" style="margin-left:0">ГОСТ</span></dt><dd>Предпочтительные квалитеты по ГОСТ 25347-82: <code>IT6, 7, 8, 9, 11, 12, 14, 16</code>.</dd></div>
+          <div class="legend-row"><dt><span class="g-pref-tag" style="margin-left:0">ПРЕДП.</span></dt><dd>Предпочтительные (основные) квалитеты по ГОСТ 25347-82: <code>IT6, 7, 8, 9, 11, 12, 14, 16</code>.</dd></div>
         </dl>
       </article>
     </div>

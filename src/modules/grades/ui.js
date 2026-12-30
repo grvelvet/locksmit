@@ -110,7 +110,7 @@ export function setGradesCallbacks({ beforeOpenPicker, jumpToModule }) {
           <rect x="${(cx - slotW / 2).toFixed(1)}" y="${TOP_Y}" width="${slotW.toFixed(1)}" height="${(BOT_Y - TOP_Y + 26).toFixed(1)}" fill="transparent" />
           <rect x="${x.toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${fill}" opacity="${isAct ? "1" : "0.68"}" />
           ${isAct ? `<rect x="${(x - 1.5).toFixed(1)}" y="${(yTop - 1.5).toFixed(1)}" width="${(barW + 3).toFixed(1)}" height="${(h + 3).toFixed(1)}" rx="3" fill="none" stroke="var(--primary)" stroke-width="1.6" />` : ""}
-          <text x="${cx.toFixed(1)}" y="${Math.max(13, yTop - 4).toFixed(1)}" text-anchor="middle" fill="${isAct ? "var(--primary)" : "var(--text-muted)"}" font-size="${isAct ? "9.5" : "7.8"}" font-family="var(--font-mono)" font-weight="${isAct ? "800" : "600"}">${valLabel}</text>
+          <text class="grade-bar-val" x="${cx.toFixed(1)}" y="${Math.max(13, yTop - 4).toFixed(1)}" text-anchor="middle" fill="${isAct ? "var(--primary)" : "var(--text-muted)"}" font-size="${isAct ? "9.5" : "7.8"}" font-family="var(--font-mono)" font-weight="${isAct ? "800" : "600"}">${valLabel}</text>
           <text x="${cx.toFixed(1)}" y="${(BOT_Y + 14).toFixed(1)}" text-anchor="middle" fill="${isAct ? "var(--primary)" : "var(--text-muted)"}" font-size="${isAct ? "10" : "8.6"}" font-family="var(--font-mono)" font-weight="${isAct ? "800" : "600"}">${item.grade}</text>
         </g>
       `;
@@ -119,13 +119,13 @@ export function setGradesCallbacks({ beforeOpenPicker, jumpToModule }) {
     const actItem = row.items.find((it) => it.grade === selectedGrade) || row.items[6];
     svg.innerHTML = `
       <text x="${PAD_L - 7}" y="13" text-anchor="end" fill="var(--text-muted)" font-size="8.8" font-family="var(--font-sans)" font-weight="700">мкм</text>
-      <text x="${PAD_L + 6}" y="13" text-anchor="start" fill="var(--text-muted)" font-size="9" font-family="var(--font-sans)" font-weight="700">Лог. шкала IT1–IT18 · Ø${state.gradeDiam} мм</text>
+      <text class="grade-chart-subtitle" x="${PAD_L + 6}" y="13" text-anchor="start" fill="var(--text-muted)" font-size="9" font-family="var(--font-sans)" font-weight="700">Лог. шкала IT1–IT18 · Ø${state.gradeDiam} мм</text>
       <text x="${VW - PAD_R}" y="13" text-anchor="end" fill="var(--primary)" font-size="9.5" font-family="var(--font-mono)" font-weight="800">IT${actItem.grade} = ${G.fmtGradeUm(actItem.um)} мкм</text>
       <line x1="${PAD_L}" y1="${TOP_Y}" x2="${PAD_L}" y2="${BOT_Y}" stroke="var(--border-strong)" stroke-width="1" />
       <line x1="${PAD_L}" y1="${BOT_Y}" x2="${VW - PAD_R}" y2="${BOT_Y}" stroke="var(--border-strong)" stroke-width="1" />
       ${ticks}
       ${bars}
-      <text x="${VW / 2}" y="${VH - 5}" text-anchor="middle" fill="var(--text-muted)" font-size="8.8" font-family="var(--font-sans)" font-weight="600">Номер квалитета IT (меньше — точнее)</text>
+      <text class="grade-chart-xtitle" x="${VW / 2}" y="${VH - 5}" text-anchor="middle" fill="var(--text-muted)" font-size="8.8" font-family="var(--font-sans)" font-weight="600">Номер квалитета IT (меньше — точнее)</text>
     `;
   }
 
@@ -136,7 +136,7 @@ export function setGradesCallbacks({ beforeOpenPicker, jumpToModule }) {
       const isAct = item.grade === selectedGrade;
       return `
         <tr class="${isAct ? "is-active" : ""}" data-grade="${item.grade}" role="button" tabindex="0" aria-selected="${isAct}">
-          <td class="mono g-col-it">IT${item.grade}${item.preferred ? `<span class="g-pref-tag" title="Предпочтительный по ГОСТ 25347-82" aria-label="предпочтительный ГОСТ">ГОСТ</span>` : ""}</td>
+          <td class="mono g-col-it">IT${item.grade}${item.preferred ? `<span class="g-pref-tag" title="Предпочтительный (основной) квалитет по ГОСТ 25347-82" aria-label="предпочтительный">ПРЕДП.</span>` : ""}</td>
           <td class="mono g-col-um">${G.fmtGradeUm(item.um)}</td>
           <td class="mono g-col-mm">${G.fmtGradeMm(item.um)}</td>
           <td class="mono g-col-ki">${item.factor ? `${item.factor}·i` : "—"}</td>
@@ -225,6 +225,16 @@ export function setGradesCallbacks({ beforeOpenPicker, jumpToModule }) {
 
     renderChartSVG(row, grade);
     renderTable(row, grade);
+    syncTableScrollFade();
+  }
+
+  function syncTableScrollFade() {
+    const wrap = document.querySelector(".grades-table-wrap");
+    const card = document.querySelector(".grades-table-card");
+    if (!wrap || !card) return;
+    const canScroll = wrap.scrollWidth > wrap.clientWidth + 2;
+    const atEnd = wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 4;
+    card.classList.toggle("has-scroll-hint", canScroll && !atEnd);
   }
 
   function closePicker() {
@@ -348,6 +358,11 @@ export function setGradesCallbacks({ beforeOpenPicker, jumpToModule }) {
     });
 
     const tbody = document.getElementById("grades-tbody");
+    const tableWrap = document.querySelector(".grades-table-wrap");
+    if (tableWrap) {
+      tableWrap.addEventListener("scroll", syncTableScrollFade, { passive: true });
+      window.addEventListener("resize", syncTableScrollFade, { passive: true });
+    }
     tbody.addEventListener("click", (e) => {
       const tr = e.target.closest("tr[data-grade]");
       if (!tr) return;

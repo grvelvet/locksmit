@@ -367,11 +367,14 @@ import { state } from "../../core/state.js";
     const gapMid = broken ? breakMid : (gapTop + gapBot) / 2;
     const useCenterArrows = broken || gapH >= 28;
 
+    const coinNote = minKey === "sMin" ? "EI=es" : "ES=ei";
     const centerMarkup = minVal === 0
       ? `<g class="svg-part${dimClass(focus, [minKey])}">
-           <line x1="${HOLE_R}" y1="${holeInnerY}" x2="${SHAFT_X}" y2="${shaftInnerY}" stroke="${color}" stroke-width="1.5" stroke-dasharray="3,2" />
-           <circle cx="${CENTER_X}" cy="${holeInnerY}" r="3" fill="${color}" />
-           <text x="${CENTER_X}" y="${holeInnerY - 7}" text-anchor="middle" fill="${color}" font-size="9.5" font-family="var(--font-mono)" font-weight="800" ${HALO}>${minLabel} 0</text>
+           <line x1="${HOLE_R}" y1="${holeInnerY}" x2="${SHAFT_X}" y2="${shaftInnerY}" stroke="${color}" stroke-width="1.8" stroke-dasharray="3,2" />
+           <circle cx="${CENTER_X}" cy="${holeInnerY}" r="5.5" fill="var(--surface-3)" stroke="${color}" stroke-width="1.8" />
+           <circle cx="${CENTER_X}" cy="${holeInnerY}" r="2.4" fill="${color}" />
+           <text x="${CENTER_X}" y="${holeInnerY - 17}" text-anchor="middle" fill="${color}" font-size="9" font-family="var(--font-mono)" font-weight="800" ${HALO}>${minLabel} = 0</text>
+           <text x="${CENTER_X}" y="${holeInnerY - 7.5}" text-anchor="middle" fill="${color}" font-size="7.8" font-family="var(--font-mono)" font-weight="700" ${HALO}>${coinNote}</text>
          </g>`
       : `<g class="svg-part${dimClass(focus, [minKey])}">
            <line x1="${HOLE_R}" y1="${holeInnerY}" x2="${CENTER_X + 10}" y2="${holeInnerY}" stroke="${color}" stroke-width="1" stroke-dasharray="2.5,2.5" opacity="0.8" />

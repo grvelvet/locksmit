@@ -447,6 +447,21 @@
   margin-bottom: 12px;
 }
 
+.zone-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.zone-tol {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  line-height: 1.1;
+}
+
 .zone-title {
   font-size: 13px;
   font-weight: 800;
@@ -550,8 +565,7 @@
   padding: 8px 14px 8px 11px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
+  justify-content: space-between;
   gap: 12px;
 }
 

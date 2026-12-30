@@ -207,11 +207,12 @@
     padding: 4px 8px;
   }
   main {
-    margin: 6px auto calc(4px + env(safe-area-inset-bottom));
+    margin: 10px auto 0;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
   }
   .site-footer {
-    margin-top: 2px;
-    padding: 4px calc(var(--pad-x) + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(var(--pad-x) + env(safe-area-inset-left));
+    margin-top: 0;
+    padding: 4px calc(var(--pad-x) + env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) calc(var(--pad-x) + env(safe-area-inset-left));
   }
   .footer-inner {
     padding-top: 7px;
@@ -223,7 +224,7 @@
     font-size: 10px;
   }
   .card {
-    margin-bottom: 6px;
+    margin-bottom: 10px;
   }
   .command-bar {
     display: flex;
@@ -559,24 +560,58 @@
   }
 }
 
-/* Tall elongated portrait smartphones (20:9, 21:9 — e.g. 384×896, 412×915, 430×932) */
-@media (min-width: 360px) and (max-width: 460px) and (min-height: 880px) {
+/* Tall elongated portrait smartphones (20:9, 21:9 — e.g. 360×800, 412×915, 430×932) */
+@media (max-width: 640px) and (orientation: portrait) {
+  main {
+    margin-top: 6px;
+    padding-bottom: 2px;
+  }
+  .site-footer {
+    padding-top: 0;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .card {
+    margin-bottom: 7px;
+  }
+  .grid-2 {
+    gap: 7px;
+    margin-bottom: 7px;
+  }
   .zone-card {
-    padding: 9px 10px 10px;
+    padding: 6px 9px 6px;
+  }
+  .zone-header {
+    gap: 8px;
+    padding-top: 2px;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+  }
+  .limits-grid {
+    gap: 5px;
+    margin-bottom: 5px;
   }
   .limit-item {
-    padding: 8px 10px;
+    padding: 4px 8px;
   }
   .target-row {
-    padding: 8px 10px 8px 8px;
+    padding: 4px 10px 4px 8px;
+  }
+  .card-fit {
+    padding: 6px 9px 6px;
+  }
+  .fit-metrics {
+    gap: 5px;
+  }
+  .fit-metrics .limit-item {
+    padding: 3px 7px;
   }
   #fit-svg {
-    max-height: clamp(164px, 23dvh, 214px);
+    max-height: clamp(134px, 18.5dvh, 188px);
   }
 }
 
-/* Smartphone Landscape — single-screen precision CNC dashboard (zero scroll on 844×390 & 667×375) */
-@media (orientation: landscape) and (max-height: 540px) {
+/* Smartphone Landscape — gated on min-width: 600px so narrow Android split-screen (~360×420) stays vertical */
+@media (min-width: 600px) and (orientation: landscape) and (max-height: 540px) {
   header {
     position: static;
     padding: calc(3px + env(safe-area-inset-top)) calc(var(--pad-x) + env(safe-area-inset-right)) 3px calc(var(--pad-x) + env(safe-area-inset-left));

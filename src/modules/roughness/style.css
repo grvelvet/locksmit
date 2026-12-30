@@ -121,6 +121,25 @@
   justify-content: center;
 }
 
+.rough-input-combo {
+  display: inline-flex;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+.rough-input-combo .rough-stepper {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: none;
+}
+
+.rough-input-combo .rough-picker-wrap {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-color: var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+}
+
 .rough-stepper {
   border-color: var(--border-strong);
 }
@@ -146,7 +165,18 @@
 .rough-cards .rough-card {
   cursor: pointer;
   user-select: none;
+  display: flex;
+  flex-direction: column;
   transition: background 0.12s, border-color 0.12s;
+}
+
+.rough-cards .zone-header {
+  justify-content: center;
+  min-height: 28px;
+}
+
+.rough-cards .zone-title {
+  text-transform: uppercase;
 }
 
 .rough-card.hole.is-active {
@@ -346,6 +376,10 @@
     padding: 0 10px;
     font-size: 13px;
   }
+  #band-roughness .rough-input-combo {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
   #band-roughness .rough-stepper {
     flex: 1 1 auto;
     min-width: 0;
@@ -409,19 +443,22 @@
     gap: 6px;
   }
   .rough-cards .zone-header {
-    padding-bottom: 4px;
-    margin-bottom: 4px;
+    padding-top: 2px;
+    padding-bottom: 5px;
+    margin-bottom: 6px;
+    min-height: 24px;
     justify-content: center;
   }
   .rough-cards .zone-title {
     font-size: 11px;
     letter-spacing: 0.04em;
-    white-space: normal;
+    white-space: nowrap;
     text-align: center;
     line-height: 1.15;
   }
   .rough-card-main {
-    padding: 2px 4px 2px;
+    flex: 1;
+    padding: 4px 4px 6px;
     gap: 2px;
   }
   .rough-val {
